@@ -1,148 +1,146 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>WEBWIN</title><style>
-body{background:#10141a;color:#e8eef5;font-family:Arial;margin:0;padding:16px}
-h1{font-size:22px} h2{font-size:17px;color:#7fd4ff}
-img{max-width:100%;border:1px solid #2a3542;border-radius:8px}
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEBWIN — панель компьютера</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(160deg,#0b0f17,#141c2b 60%,#0d1320);color:#e8eef5;
+font-family:'Segoe UI',Arial,sans-serif;padding:20px;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto}
+header{text-align:center;padding:24px 0 10px}
+h1{font-size:28px;background:linear-gradient(90deg,#7fd4ff,#b48bff);-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;display:inline-block}
+.sub{color:#7a8ba3;font-size:13px;margin-top:6px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(127,212,255,.15);
+border-radius:16px;padding:18px;margin:18px 0;backdrop-filter:blur(6px)}
+.card h2{font-size:17px;color:#7fd4ff;margin-bottom:12px}
+img{width:100%;border-radius:12px;border:1px solid rgba(127,212,255,.2)}
+.btn{display:inline-block;background:linear-gradient(90deg,#1c6fbd,#7a3fd4);color:#fff;
+padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 4px 4px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:4px 6px;border-bottom:1px solid #22303d;text-align:left}
-a.b{display:inline-block;background:#1c6fbd;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;margin:4px}
-pre{background:#0a0e13;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:12px}
+td,th{padding:6px 8px;border-bottom:1px solid rgba(127,212,255,.1);text-align:left}
+th{color:#7fd4ff}
+a.x{color:#ff6b6b;font-weight:700;text-decoration:none}
+pre{background:rgba(0,0,0,.35);padding:12px;border-radius:12px;white-space:pre-wrap;
+font-size:12px;line-height:1.6;max-height:260px;overflow:auto}
+.feed div{padding:4px 0;border-bottom:1px dashed rgba(127,212,255,.08);font-size:13px}
+.foot{text-align:center;color:#5a6b80;font-size:11px;padding:20px 0}
 </style>
-<script>function refresh(){location.reload();} setTimeout(refresh,15000);
-function xcmd(name){var t=prompt('Команда закрытия:', 'закрой ' + name);
-if(t){window.open('https://github.com/n89061259-gif/WebWin/edit/main/cmd.txt');}}</script>
 </head><body>
-<h1>WEBWIN - панель компьютера</h1>
-<p>Обновление каждые 15 сек. Страница сама перезагружается.</p>
-<a class='b' href='https://github.com/n89061259-gif/WebWin/edit/main/cmd.txt'>Панель управления</a>
-<p style='font-size:12px;color:#8fa'>Команды (пишите в cmd.txt): выкл, перезагрузка, отмена, блок, скрин, открой X, закрой X, скажи X</p>
-<h2>Экран</h2><img id='scr' src='screenshot.png' onerror="this.style.display='none'">
-<h2>Камера</h2><img id='cam' src='camera.jpg' onerror="this.style.display='none'">
-<script>var q='?v='+Date.now();document.getElementById('scr').src='screenshot.png'+q;
-document.getElementById('cam').src='camera.jpg'+q;</script>
-<h2>Процессы</h2><table><tr><th>ID</th><th>Имя</th><th>Память</th><th></th></tr>
-<tr><td>16740</td><td>browser.exe</td><td>383 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>7228</td><td>browser.exe</td><td>346 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>14468</td><td>incy.exe</td><td>300 МБ</td>
-<td><a href='#' onclick="xcmd('incy.exe')">X</a></td></tr>
-<tr><td>14172</td><td>browser.exe</td><td>229 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>7768</td><td>browser.exe</td><td>217 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>10740</td><td>QtWebEngineProcess.exe</td><td>215 МБ</td>
-<td><a href='#' onclick="xcmd('QtWebEngineProcess.exe')">X</a></td></tr>
-<tr><td>3012</td><td>Voicemod.exe</td><td>207 МБ</td>
-<td><a href='#' onclick="xcmd('Voicemod.exe')">X</a></td></tr>
-<tr><td>10880</td><td>explorer.exe</td><td>199 МБ</td>
-<td><a href='#' onclick="xcmd('explorer.exe')">X</a></td></tr>
-<tr><td>18092</td><td>browser.exe</td><td>180 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>4056</td><td>MsMpEng.exe</td><td>176 МБ</td>
-<td><a href='#' onclick="xcmd('MsMpEng.exe')">X</a></td></tr>
-<tr><td>2508</td><td>MemCompression</td><td>167 МБ</td>
-<td><a href='#' onclick="xcmd('MemCompression')">X</a></td></tr>
-<tr><td>11084</td><td>incy.exe</td><td>166 МБ</td>
-<td><a href='#' onclick="xcmd('incy.exe')">X</a></td></tr>
-<tr><td>15268</td><td>browser.exe</td><td>157 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>9508</td><td>AyuGram.exe</td><td>155 МБ</td>
-<td><a href='#' onclick="xcmd('AyuGram.exe')">X</a></td></tr>
-<tr><td>7196</td><td>explorer.exe</td><td>148 МБ</td>
-<td><a href='#' onclick="xcmd('explorer.exe')">X</a></td></tr>
-<tr><td>15072</td><td>AyuGram.exe</td><td>142 МБ</td>
-<td><a href='#' onclick="xcmd('AyuGram.exe')">X</a></td></tr>
-<tr><td>5736</td><td>browser.exe</td><td>125 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>15820</td><td>browser.exe</td><td>124 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>9872</td><td>browser.exe</td><td>116 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>11712</td><td>msedge.exe</td><td>108 МБ</td>
-<td><a href='#' onclick="xcmd('msedge.exe')">X</a></td></tr>
-<tr><td>11684</td><td>browser.exe</td><td>105 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>6212</td><td>AMDRSServ.exe</td><td>104 МБ</td>
-<td><a href='#' onclick="xcmd('AMDRSServ.exe')">X</a></td></tr>
-<tr><td>2676</td><td>browser.exe</td><td>101 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>14028</td><td>AMDRSServ.exe</td><td>97 МБ</td>
-<td><a href='#' onclick="xcmd('AMDRSServ.exe')">X</a></td></tr>
-<tr><td>7956</td><td>SearchHost.exe</td><td>94 МБ</td>
-<td><a href='#' onclick="xcmd('SearchHost.exe')">X</a></td></tr>
-<tr><td>6908</td><td>dwm.exe</td><td>90 МБ</td>
-<td><a href='#' onclick="xcmd('dwm.exe')">X</a></td></tr>
-<tr><td>11952</td><td>python.exe</td><td>89 МБ</td>
-<td><a href='#' onclick="xcmd('python.exe')">X</a></td></tr>
-<tr><td>4612</td><td>python.exe</td><td>87 МБ</td>
-<td><a href='#' onclick="xcmd('python.exe')">X</a></td></tr>
-<tr><td>10920</td><td>SearchHost.exe</td><td>86 МБ</td>
-<td><a href='#' onclick="xcmd('SearchHost.exe')">X</a></td></tr>
-<tr><td>15808</td><td>browser.exe</td><td>86 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>8756</td><td>browser.exe</td><td>77 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>9876</td><td>browser.exe</td><td>76 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>10840</td><td>StartMenuExperienceHost.exe</td><td>76 МБ</td>
-<td><a href='#' onclick="xcmd('StartMenuExperienceHost.exe')">X</a></td></tr>
-<tr><td>16492</td><td>browser.exe</td><td>76 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>7540</td><td>browser.exe</td><td>72 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>1772</td><td>dwm.exe</td><td>64 МБ</td>
-<td><a href='#' onclick="xcmd('dwm.exe')">X</a></td></tr>
-<tr><td>156</td><td>Registry</td><td>63 МБ</td>
-<td><a href='#' onclick="xcmd('Registry')">X</a></td></tr>
-<tr><td>9636</td><td>browser.exe</td><td>58 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>14016</td><td>ShellExperienceHost.exe</td><td>58 МБ</td>
-<td><a href='#' onclick="xcmd('ShellExperienceHost.exe')">X</a></td></tr>
-<tr><td>7932</td><td>StartMenuExperienceHost.exe</td><td>57 МБ</td>
-<td><a href='#' onclick="xcmd('StartMenuExperienceHost.exe')">X</a></td></tr>
-<tr><td>14216</td><td>ShellExperienceHost.exe</td><td>56 МБ</td>
-<td><a href='#' onclick="xcmd('ShellExperienceHost.exe')">X</a></td></tr>
-<tr><td>10164</td><td>TextInputHost.exe</td><td>54 МБ</td>
-<td><a href='#' onclick="xcmd('TextInputHost.exe')">X</a></td></tr>
-<tr><td>13392</td><td>browser.exe</td><td>54 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>3616</td><td>IndexingManager.exe</td><td>52 МБ</td>
-<td><a href='#' onclick="xcmd('IndexingManager.exe')">X</a></td></tr>
-<tr><td>13144</td><td>Читы Роблокс.exe</td><td>51 МБ</td>
-<td><a href='#' onclick="xcmd('Читы Роблокс.exe')">X</a></td></tr>
-<tr><td>17108</td><td>LogonUI.exe</td><td>51 МБ</td>
-<td><a href='#' onclick="xcmd('LogonUI.exe')">X</a></td></tr>
-<tr><td>1628</td><td>browser.exe</td><td>48 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>2060</td><td>browser.exe</td><td>48 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>4676</td><td>AMDRSSrcExt.exe</td><td>47 МБ</td>
-<td><a href='#' onclick="xcmd('AMDRSSrcExt.exe')">X</a></td></tr>
-<tr><td>8420</td><td>AMDRSSrcExt.exe</td><td>45 МБ</td>
-<td><a href='#' onclick="xcmd('AMDRSSrcExt.exe')">X</a></td></tr>
-<tr><td>13288</td><td>LockApp.exe</td><td>42 МБ</td>
-<td><a href='#' onclick="xcmd('LockApp.exe')">X</a></td></tr>
-<tr><td>9248</td><td>LockApp.exe</td><td>41 МБ</td>
-<td><a href='#' onclick="xcmd('LockApp.exe')">X</a></td></tr>
-<tr><td>3736</td><td>svchost.exe</td><td>38 МБ</td>
-<td><a href='#' onclick="xcmd('svchost.exe')">X</a></td></tr>
-<tr><td>7732</td><td>SearchIndexer.exe</td><td>38 МБ</td>
-<td><a href='#' onclick="xcmd('SearchIndexer.exe')">X</a></td></tr>
-<tr><td>4112</td><td>OfficeClickToRun.exe</td><td>37 МБ</td>
-<td><a href='#' onclick="xcmd('OfficeClickToRun.exe')">X</a></td></tr>
-<tr><td>5048</td><td>RuntimeBroker.exe</td><td>35 МБ</td>
-<td><a href='#' onclick="xcmd('RuntimeBroker.exe')">X</a></td></tr>
-<tr><td>6576</td><td>msedge.exe</td><td>35 МБ</td>
-<td><a href='#' onclick="xcmd('msedge.exe')">X</a></td></tr>
-<tr><td>11360</td><td>RuntimeBroker.exe</td><td>35 МБ</td>
-<td><a href='#' onclick="xcmd('RuntimeBroker.exe')">X</a></td></tr>
-<tr><td>12844</td><td>browser.exe</td><td>34 МБ</td>
-<td><a href='#' onclick="xcmd('browser.exe')">X</a></td></tr>
-<tr><td>9880</td><td>sihost.exe</td><td>33 МБ</td>
-<td><a href='#' onclick="xcmd('sihost.exe')">X</a></td></tr>
+<div class="wrap">
+<header>
+<h1>🖥️ WEBWIN</h1>
+<div class="sub">панель компьютера · обновление каждые 15 сек</div>
+</header>
+
+<div class="card">
+<h2>🖥️ Экран ПК</h2>
+<img id="scr" src="screenshot.png">
+</div>
+
+<div class="card">
+<h2>📷 Камера</h2>
+<img id="cam" src="camera.jpg">
+</div>
+
+<div class="card">
+<h2>🔔 Что происходит на ПК</h2>
+<div class="feed"><div>[06.12 20:13:00] 🖥️ Панель запущена — ПК онлайн</div><div></div></div>
+</div>
+
+<div class="card">
+<h2>⚙️ Управление ПК</h2>
+<a class="btn" href="https://github.com/n89061259-gif/WebWin/edit/main/cmd.txt">Панель управления</a>
+<p style="font-size:12px;color:#8fa;margin-top:8px">Команды (пишите одну в cmd.txt):<br>выкл, сон, перезагрузка, отмена, блок, выход, скрин, открой X, roblox, закрой X, скажи X, сайт X, папка, громче, тише, мут, пауза, плей, далее, назад</p>
+</div>
+
+<div class="card">
+<h2>📋 Процессы (топ-60 по памяти)</h2>
+<table>
+<tr><th>ID</th><th>Имя</th><th>Память</th><th></th></tr>
+<tr><td>7228</td><td>browser.exe</td><td>409 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>16740</td><td>browser.exe</td><td>379 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>14468</td><td>incy.exe</td><td>300 МБ</td><td><a class='x' href='#' onclick="killcmd('incy.exe')">X</a></td></tr>
+<tr><td>10740</td><td>QtWebEngineProcess.exe</td><td>224 МБ</td><td><a class='x' href='#' onclick="killcmd('QtWebEngineProcess.exe')">X</a></td></tr>
+<tr><td>14172</td><td>browser.exe</td><td>222 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>3012</td><td>Voicemod.exe</td><td>221 МБ</td><td><a class='x' href='#' onclick="killcmd('Voicemod.exe')">X</a></td></tr>
+<tr><td>7768</td><td>browser.exe</td><td>217 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>10880</td><td>explorer.exe</td><td>200 МБ</td><td><a class='x' href='#' onclick="killcmd('explorer.exe')">X</a></td></tr>
+<tr><td>18092</td><td>browser.exe</td><td>182 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>4056</td><td>MsMpEng.exe</td><td>176 МБ</td><td><a class='x' href='#' onclick="killcmd('MsMpEng.exe')">X</a></td></tr>
+<tr><td>2508</td><td>MemCompression</td><td>172 МБ</td><td><a class='x' href='#' onclick="killcmd('MemCompression')">X</a></td></tr>
+<tr><td>11084</td><td>incy.exe</td><td>166 МБ</td><td><a class='x' href='#' onclick="killcmd('incy.exe')">X</a></td></tr>
+<tr><td>15268</td><td>browser.exe</td><td>157 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>9508</td><td>AyuGram.exe</td><td>155 МБ</td><td><a class='x' href='#' onclick="killcmd('AyuGram.exe')">X</a></td></tr>
+<tr><td>7196</td><td>explorer.exe</td><td>148 МБ</td><td><a class='x' href='#' onclick="killcmd('explorer.exe')">X</a></td></tr>
+<tr><td>14028</td><td>AMDRSServ.exe</td><td>147 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSServ.exe')">X</a></td></tr>
+<tr><td>15072</td><td>AyuGram.exe</td><td>142 МБ</td><td><a class='x' href='#' onclick="killcmd('AyuGram.exe')">X</a></td></tr>
+<tr><td>5736</td><td>browser.exe</td><td>125 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>15820</td><td>browser.exe</td><td>124 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>9872</td><td>browser.exe</td><td>116 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>11712</td><td>msedge.exe</td><td>108 МБ</td><td><a class='x' href='#' onclick="killcmd('msedge.exe')">X</a></td></tr>
+<tr><td>11684</td><td>browser.exe</td><td>105 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>6212</td><td>AMDRSServ.exe</td><td>104 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSServ.exe')">X</a></td></tr>
+<tr><td>2676</td><td>browser.exe</td><td>101 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>7956</td><td>SearchHost.exe</td><td>94 МБ</td><td><a class='x' href='#' onclick="killcmd('SearchHost.exe')">X</a></td></tr>
+<tr><td>6908</td><td>dwm.exe</td><td>90 МБ</td><td><a class='x' href='#' onclick="killcmd('dwm.exe')">X</a></td></tr>
+<tr><td>10920</td><td>SearchHost.exe</td><td>86 МБ</td><td><a class='x' href='#' onclick="killcmd('SearchHost.exe')">X</a></td></tr>
+<tr><td>15808</td><td>browser.exe</td><td>86 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>8756</td><td>browser.exe</td><td>77 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>9876</td><td>browser.exe</td><td>76 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>10840</td><td>StartMenuExperienceHost.exe</td><td>76 МБ</td><td><a class='x' href='#' onclick="killcmd('StartMenuExperienceHost.exe')">X</a></td></tr>
+<tr><td>16492</td><td>browser.exe</td><td>75 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>7540</td><td>browser.exe</td><td>72 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>1772</td><td>dwm.exe</td><td>64 МБ</td><td><a class='x' href='#' onclick="killcmd('dwm.exe')">X</a></td></tr>
+<tr><td>156</td><td>Registry</td><td>63 МБ</td><td><a class='x' href='#' onclick="killcmd('Registry')">X</a></td></tr>
+<tr><td>9636</td><td>browser.exe</td><td>58 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>14016</td><td>ShellExperienceHost.exe</td><td>58 МБ</td><td><a class='x' href='#' onclick="killcmd('ShellExperienceHost.exe')">X</a></td></tr>
+<tr><td>7932</td><td>StartMenuExperienceHost.exe</td><td>57 МБ</td><td><a class='x' href='#' onclick="killcmd('StartMenuExperienceHost.exe')">X</a></td></tr>
+<tr><td>14216</td><td>ShellExperienceHost.exe</td><td>56 МБ</td><td><a class='x' href='#' onclick="killcmd('ShellExperienceHost.exe')">X</a></td></tr>
+<tr><td>10164</td><td>TextInputHost.exe</td><td>54 МБ</td><td><a class='x' href='#' onclick="killcmd('TextInputHost.exe')">X</a></td></tr>
+<tr><td>13392</td><td>browser.exe</td><td>54 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>3616</td><td>IndexingManager.exe</td><td>52 МБ</td><td><a class='x' href='#' onclick="killcmd('IndexingManager.exe')">X</a></td></tr>
+<tr><td>13144</td><td>Читы Роблокс.exe</td><td>51 МБ</td><td><a class='x' href='#' onclick="killcmd('Читы Роблокс.exe')">X</a></td></tr>
+<tr><td>17108</td><td>LogonUI.exe</td><td>51 МБ</td><td><a class='x' href='#' onclick="killcmd('LogonUI.exe')">X</a></td></tr>
+<tr><td>1628</td><td>browser.exe</td><td>48 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>2060</td><td>browser.exe</td><td>48 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>4676</td><td>AMDRSSrcExt.exe</td><td>47 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSSrcExt.exe')">X</a></td></tr>
+<tr><td>8420</td><td>AMDRSSrcExt.exe</td><td>45 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSSrcExt.exe')">X</a></td></tr>
+<tr><td>13288</td><td>LockApp.exe</td><td>42 МБ</td><td><a class='x' href='#' onclick="killcmd('LockApp.exe')">X</a></td></tr>
+<tr><td>9248</td><td>LockApp.exe</td><td>41 МБ</td><td><a class='x' href='#' onclick="killcmd('LockApp.exe')">X</a></td></tr>
+<tr><td>3736</td><td>svchost.exe</td><td>38 МБ</td><td><a class='x' href='#' onclick="killcmd('svchost.exe')">X</a></td></tr>
+<tr><td>7732</td><td>SearchIndexer.exe</td><td>38 МБ</td><td><a class='x' href='#' onclick="killcmd('SearchIndexer.exe')">X</a></td></tr>
+<tr><td>4112</td><td>OfficeClickToRun.exe</td><td>37 МБ</td><td><a class='x' href='#' onclick="killcmd('OfficeClickToRun.exe')">X</a></td></tr>
+<tr><td>5048</td><td>RuntimeBroker.exe</td><td>35 МБ</td><td><a class='x' href='#' onclick="killcmd('RuntimeBroker.exe')">X</a></td></tr>
+<tr><td>6576</td><td>msedge.exe</td><td>35 МБ</td><td><a class='x' href='#' onclick="killcmd('msedge.exe')">X</a></td></tr>
+<tr><td>11360</td><td>RuntimeBroker.exe</td><td>35 МБ</td><td><a class='x' href='#' onclick="killcmd('RuntimeBroker.exe')">X</a></td></tr>
+<tr><td>2892</td><td>browser.exe</td><td>34 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
+<tr><td>14576</td><td>python.exe</td><td>34 МБ</td><td><a class='x' href='#' onclick="killcmd('python.exe')">X</a></td></tr>
+<tr><td>9880</td><td>sihost.exe</td><td>33 МБ</td><td><a class='x' href='#' onclick="killcmd('sihost.exe')">X</a></td></tr>
+<tr><td>10332</td><td>svchost.exe</td><td>32 МБ</td><td><a class='x' href='#' onclick="killcmd('svchost.exe')">X</a></td></tr>
 </table>
-<h2>Команды (лог)</h2><pre>
-(пусто)
-</pre></body></html>
+</div>
+
+<div class="card">
+<h2>📜 История команд</h2>
+<pre>(пусто)</pre>
+</div>
+
+<div class="foot">WEBWIN · страница обновляется сама</div>
+</div>
+<script>
+function bust(id, name){
+  var el = document.getElementById(id);
+  if(el) el.src = name + "?t=" + Date.now();
+}
+setInterval(function(){
+  bust("scr", "screenshot.png");
+  bust("cam", "camera.jpg");
+}, 15 * 1000);
+function killcmd(name){
+  var t = prompt("Команда закрытия:", "закрой " + name);
+  if(t) window.open("https://github.com/n89061259-gif/WebWin/edit/main/cmd.txt");
+}
+</script>
+</body></html>
