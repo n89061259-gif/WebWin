@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebWin Launcher</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--line:#263754;--muted:#91a2bd;--blue:#69c8ff;--purple:#a98bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746,var(--bg) 62%);color:#eaf1ff;font:15px/1.5 Segoe UI,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:30px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:28px}
+h1{margin:0;font-size:30px;letter-spacing:1px;background:linear-gradient(90deg,var(--blue),var(--purple));color:transparent;background-clip:text}
+.sub,.muted{color:var(--muted);font-size:13px}.pill{border:1px solid #28644d;color:#65d6a0;padding:5px 10px;border-radius:20px;font-size:12px}
+.hero,.card{background:#131c30ed;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0003}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}.hero h2{font-size:24px;margin:0 0 7px}.hero p{margin:0;color:var(--muted);max-width:560px}
+button,.link{display:inline-block;border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(90deg,#1769a8,#6844b8);color:white;font-weight:700;text-decoration:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card h3{margin:0 0 8px;color:var(--blue)}.card p{color:var(--muted);font-size:13px;min-height:58px}.card .link{font-size:13px;padding:9px 12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+</style></head><body><main>
+<header><div><h1>◈ WEBWIN</h1><div class="sub">Windows Launcher · игровая мастерская</div></div><span class="pill">● Безопасный запуск</span></header>
+<section class="hero"><div><h2>Добро пожаловать в WebWin</h2><p>Открой Builder для создания игровых HUD, прицелов, визуальных тем и конфигураций. Также здесь собраны официальные страницы игр и площадки модификаций.</p></div><button id="builder">Открыть Builder →</button></section>
+<section class="grid">
+<article class="card"><h3>⛏ Minecraft</h3><p>Официальная игра и каталоги пользовательских модов, ресурс-паков и шейдеров.</p><a class="link" href="https://www.minecraft.net/">Официальный сайт</a> <a class="link" href="https://modrinth.com/">Моды Modrinth</a></article>
+<article class="card"><h3>🎯 Standoff 2</h3><p>Официальная страница игры и новости. Не устанавливай сторонние APK и неизвестные исполняемые файлы.</p><a class="link" href="https://standoff2.com/">Официальный сайт</a></article>
+<article class="card"><h3>🧱 Roblox</h3><p>Официальная платформа, редактор Roblox Studio и материалы для создания собственных игр.</p><a class="link" href="https://www.roblox.com/">Roblox</a> <a class="link" href="https://create.roblox.com/">Creator Hub</a></article>
+</section>
+<section class="card" style="margin-top:16px"><h3>Загрузки и безопасность</h3><p>В этой версии доступны переходы к официальным источникам. Каталог не раздаёт взломанные клиенты, кряки, эксплойты или читы для нечестной игры. Не запускай файлы из неизвестных источников.</p></section>
+<footer>WEBWIN LAUNCHER · Builder открывается в браузере · Windows</footer></main>
+<script>
+document.getElementById("builder").addEventListener("click",()=>requireBuilder());
+function requireBuilder(){window.open("https://n89061259-gif.github.io/WebWin/builder.html","_blank");}
+document.querySelectorAll('a[href^="https://"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const {shell}=require("electron");shell.openExternal(a.href)}));
+</script></body></html>
