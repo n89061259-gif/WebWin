@@ -23,6 +23,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <footer>WEBWIN LAUNCHER · Builder открывается в браузере · Windows</footer></main>
 <script>
 document.getElementById("builder").addEventListener("click",()=>requireBuilder());
-function requireBuilder(){window.open("https://n89061259-gif.github.io/WebWin/builder.html","_blank");}
-document.querySelectorAll('a[href^="https://"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const {shell}=require("electron");shell.openExternal(a.href)}));
+function requireBuilder(){window.webwin.openExternal("https://n89061259-gif.github.io/WebWin/builder.html");}
+document.querySelectorAll('a[href^="https://"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();window.webwin.openExternal(a.href)}));
 </script></body></html>
