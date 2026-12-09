@@ -42,6 +42,38 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
 <section class="card"><h2>④ Камера</h2><video id="cameraVideo" autoplay playsinline muted></video><p class="muted">Камера включается только после отдельного разрешения браузера.</p>
 <button id="cameraStart">Разрешить камеру</button><button id="cameraStop" class="stop" disabled>Выключить</button></section>
 </div>
+
+<section class="card" style="grid-column:1/-1">
+<h2>⑥ GAME VISUAL STUDIO — генератор визуалок</h2>
+<p class="muted">Создавай безопасные макеты интерфейса, HUD, прицелов и декоративных эффектов. Это превью и файл настроек — они не внедряются в игру и не дают игровых преимуществ.</p>
+<div class="grid">
+  <div>
+    <label for="game">Игра</label>
+    <select id="game"><option value="Minecraft">Minecraft</option><option value="Standoff 2">Standoff 2</option><option value="Roblox">Roblox</option></select>
+    <label for="visualPreset">Стиль визуалки</label>
+    <select id="visualPreset"><option value="Neon HUD">Neon HUD</option><option value="Minimal">Minimal</option><option value="Cyber">Cyber</option><option value="Pixel">Pixel</option></select>
+    <label for="accent">Цвет акцента</label>
+    <select id="accent"><option value="#69c8ff">Голубой</option><option value="#a98bff">Фиолетовый</option><option value="#65d6a0">Зелёный</option><option value="#ffb86b">Оранжевый</option><option value="#ff6b91">Розовый</option></select>
+    <label><input type="checkbox" id="hudOn" checked style="width:auto;margin-right:8px">Показать HUD</label>
+    <label><input type="checkbox" id="crossOn" checked style="width:auto;margin-right:8px">Показать прицел</label>
+    <label><input type="checkbox" id="glowOn" checked style="width:auto;margin-right:8px">Неоновое свечение</label>
+    <button id="previewGame">Обновить превью</button>
+    <button id="exportVisual" class="secondary">Скачать настройки JSON</button>
+    <div class="status" id="visualStatus">Выбери игру и стиль, затем обнови превью.</div>
+  </div>
+  <div>
+    <div id="gamePreview" style="--accent:#69c8ff;position:relative;min-height:250px;overflow:hidden;border:1px solid #344767;border-radius:12px;background:linear-gradient(135deg,#101a2d,#263a52);padding:16px">
+      <div id="previewTitle" style="font-weight:800;letter-spacing:2px;color:var(--accent)">MINECRAFT · VISUAL PREVIEW</div>
+      <div id="previewHud" style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#eaf1ff"><span>HP ♥ ♥ ♥ ♥ ♥</span><span>FPS 120</span><span>XYZ 120 64 -30</span></div>
+      <div id="previewCross" style="position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-size:30px;color:var(--accent);text-shadow:0 0 12px var(--accent)">+</div>
+      <div id="previewGlow" style="position:absolute;inset:8px;border:1px solid var(--accent);border-radius:8px;pointer-events:none;box-shadow:0 0 18px var(--accent)"></div>
+      <div style="position:absolute;bottom:15px;left:16px;color:#b9c8df;font-size:11px">DEMO OVERLAY · НЕ ПОДКЛЮЧЕНО К ИГРЕ</div>
+    </div>
+    <p class="muted">Демонстрационный макет: HUD, прицел и подсветка отображаются только здесь.</p>
+  </div>
+</div>
+</section>
+
 <footer>WEBWIN SAFE BUILDER · Локальное демо · Никакой телеметрии и передачи аудио/видео</footer>
 </main>
 <script>
@@ -51,7 +83,13 @@ function stop(stream,video,button){if(stream)stream.getTracks().forEach(t=>t.sto
 $('build').onclick=()=>{lastConfig={name:$('appname').value.trim()||'My WebWin Demo',theme:$('theme').value,deviceLabel:$('device').value.trim()||'Моё устройство',createdAt:new Date().toISOString(),mode:'local-demo',privacy:{camera:'manual browser permission',screen:'manual browser permission',upload:false,remoteControl:false}};$('config').textContent=JSON.stringify(lastConfig,null,2);$('download').disabled=false};
 $('download').onclick=()=>{if(!lastConfig)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(lastConfig,null,2)],{type:'application/json'}));a.href=u;a.download='webwin-config.json';a.click();URL.revokeObjectURL(u)};
 function renderDevices(){let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{}$('devices').textContent=list.length?list.map((x,i)=>(i+1)+'. '+x.label+' — '+x.addedAt).join('\n'):'Список пуст.'}
-$('register').onclick=()=>{let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{};list.push({label:$('device').value.trim()||'Моё устройство',addedAt:new Date().toLocaleString()});localStorage.setItem('webwin-safe-devices',JSON.stringify(list));renderDevices();setStatus('Эта вкладка добавлена в локальный демо-список.')};
+$('register').onclick=()=>{let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{};list.push({label:$('device').value.trim()||'Моё устройство',addedAt:new Date().toLocaleString()});localStorage.setItem('webwin-safe-devices',JSON.stringify(list));
+$('previewGame').onclick=()=>{const game=$('game').value,accent=$('accent').value,preset=$('visualPreset').value;const preview=$('gamePreview');preview.style.setProperty('--accent',accent);$('previewTitle').textContent=game.toUpperCase()+' · '+preset.toUpperCase();$('previewHud').style.display=$('hudOn').checked?'flex':'none';$('previewCross').style.display=$('crossOn').checked?'block':'none';$('previewGlow').style.display=$('glowOn').checked?'block':'none';$('visualStatus').textContent='Превью обновлено: '+game+' / '+preset+'. Только локальный макет.'};
+$('exportVisual').onclick=()=>{const data={game:$('game').value,preset:$('visualPreset').value,accent:$('accent').value,visuals:{hud:$('hudOn').checked,crosshair:$('crossOn').checked,glow:$('glowOn').checked},type:'visual-preview-only',gameInjection:false,createdAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='webwin-'+$('game').value.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-visual.json';a.click();URL.revokeObjectURL(url);$('visualStatus').textContent='Файл настроек создан. Это не чит и не кряк.'};
+$('game').onchange=$('visualPreset').onchange=$('accent').onchange=$('hudOn').onchange=$('crossOn').onchange=$('glowOn').onchange=()=>$('previewGame').click();
+$('previewGame').click();
+
+renderDevices();setStatus('Эта вкладка добавлена в локальный демо-список.')};
 $('clear').onclick=()=>{localStorage.removeItem('webwin-safe-devices');renderDevices();setStatus('Локальный демо-список очищен.')};
 $('screenStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Демонстрация экрана не поддерживается этим браузером.');screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});$('screenVideo').srcObject=screenStream;$('screenStop').disabled=false;$('screenStart').disabled=true;setStatus('Экран показывается только в этой вкладке.');screenStream.getVideoTracks()[0].addEventListener('ended',()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')})}catch(e){setStatus('Не удалось начать показ: '+e.message)}};
 $('screenStop').onclick=()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')};
