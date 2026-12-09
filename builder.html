@@ -35,6 +35,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
 <pre id="devices">Список пуст.</pre></section>
 <section class="card"><h2>③ Демонстрация экрана</h2><video id="screenVideo" autoplay playsinline muted></video><p class="muted">Браузер покажет системное окно выбора экрана или окна.</p>
 <button id="screenStart">Запросить показ экрана</button><button id="screenStop" class="stop" disabled>Остановить</button></section>
+<section class="card"><h2>⑤ Скачать BAT-запускатель</h2>
+<p class="muted">Создаёт обычный BAT-файл, который открывает WebWin в браузере. Это не фоновый агент и не средство удалённого наблюдения.</p>
+<label for="batname">Имя файла</label><input id="batname" maxlength="32" value="WebWin-Launcher">
+<button id="makeBat">Скачать BAT</button><div class="status" id="batstatus">BAT ещё не создан.</div></section>
 <section class="card"><h2>④ Камера</h2><video id="cameraVideo" autoplay playsinline muted></video><p class="muted">Камера включается только после отдельного разрешения браузера.</p>
 <button id="cameraStart">Разрешить камеру</button><button id="cameraStop" class="stop" disabled>Выключить</button></section>
 </div>
@@ -53,5 +57,6 @@ $('screenStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getDisplayMed
 $('screenStop').onclick=()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')};
 $('cameraStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Камера не поддерживается.');cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('cameraVideo').srcObject=cameraStream;$('cameraStop').disabled=false;$('cameraStart').disabled=true;setStatus('Камера включена локально. Видео не отправляется.')}catch(e){setStatus('Доступ к камере не получен: '+e.message)}};
 $('cameraStop').onclick=()=>{stop(cameraStream,$('cameraVideo'),$('cameraStop'));cameraStream=null;$('cameraStart').disabled=false;setStatus('Камера выключена.')};
+$('makeBat').onclick=()=>{const safe=($('batname').value.trim()||'WebWin-Launcher').replace(/[^a-zA-Z0-9_-]/g,'-').slice(0,32);const bat='@echo off\r\nchcp 65001 >nul\r\ntitle '+safe+'\r\necho Открывается WebWin Builder...\r\nstart "" "https://n89061259-gif.github.io/WebWin/builder.html"\r\n';const blob=new Blob([bat],{type:'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=safe+'.bat';a.click();URL.revokeObjectURL(url);$('batstatus').textContent='Файл '+safe+'.bat подготовлен. Он только открывает Builder в браузере.'};
 renderDevices();
 </script></body></html>
