@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebWin — Safe Builder</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--line:#263754;--muted:#91a2bd;--blue:#69c8ff;--purple:#a98bff;--green:#65d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746,var(--bg) 60%);color:#eaf1ff;font:15px/1.5 Segoe UI,Arial,sans-serif;padding:24px}
+main{max-width:1050px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:27px;margin:0;background:linear-gradient(90deg,var(--blue),var(--purple));color:transparent;background-clip:text}
+.sub,.muted{color:var(--muted);font-size:13px}.tag{border:1px solid #28644d;color:var(--green);padding:5px 10px;border-radius:20px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:15px}.card{background:#131c30eF;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003}
+h2{font-size:17px;margin:0 0 12px;color:var(--blue)}label{display:block;color:#b9c8df;font-size:13px;margin:10px 0 5px}
+input,select{width:100%;background:#0b1426;border:1px solid #344767;border-radius:9px;padding:11px;color:#fff}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(90deg,#1769a8,#6844b8);color:white;font-weight:600;cursor:pointer;margin:5px 5px 0 0}
+button.secondary{background:#253650}button.stop{background:#743c4b}button:disabled{opacity:.45;cursor:not-allowed}
+video{width:100%;background:#080d17;border-radius:10px;min-height:145px;max-height:260px;object-fit:contain}
+.status{padding:10px;background:#0b1426;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px;min-height:40px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1426;border:1px solid var(--line);padding:12px;border-radius:9px;color:#c9dcf5;min-height:70px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
+</style></head>
+<body><main>
+<header><div><h1>◈ WEBWIN SAFE BUILDER</h1><div class="sub">Демонстрационная панель · локальная работа в браузере</div></div><span class="tag">● Без скрытого доступа</span></header>
+<div class="card" style="margin-bottom:15px"><b>Важно о приватности</b><p class="muted">Это безопасный конструктор интерфейса. Камера и демонстрация экрана включаются только после нажатия кнопки и системного разрешения браузера. Видео остаётся в этом окне и никуда не отправляется. Страница не управляет чужими устройствами и не завершает процессы.</p></div>
+<div class="grid">
+<section class="card"><h2>① Конфигурация приложения</h2>
+<label for="appname">Название</label><input id="appname" maxlength="40" value="My WebWin Demo">
+<label for="theme">Тема</label><select id="theme"><option value="midnight">Midnight Blue</option><option value="violet">Violet</option><option value="light">Light</option></select>
+<label for="device">Имя устройства (метка)</label><input id="device" maxlength="40" value="Мой компьютер">
+<button id="build">Создать конфигурацию</button><button id="download" class="secondary" disabled>Скачать JSON</button>
+<pre id="config">Нажми «Создать конфигурацию».</pre></section>
+<section class="card"><h2>② Локальный статус</h2><div class="status" id="status">Готово. Никаких устройств не подключено.</div>
+<p class="muted">Эта демо-страница не обнаруживает удалённые ПК. Статус относится только к текущей вкладке.</p>
+<button id="register">Добавить эту вкладку в демо-список</button><button id="clear" class="secondary">Очистить список</button>
+<pre id="devices">Список пуст.</pre></section>
+<section class="card"><h2>③ Демонстрация экрана</h2><video id="screenVideo" autoplay playsinline muted></video><p class="muted">Браузер покажет системное окно выбора экрана или окна.</p>
+<button id="screenStart">Запросить показ экрана</button><button id="screenStop" class="stop" disabled>Остановить</button></section>
+<section class="card"><h2>④ Камера</h2><video id="cameraVideo" autoplay playsinline muted></video><p class="muted">Камера включается только после отдельного разрешения браузера.</p>
+<button id="cameraStart">Разрешить камеру</button><button id="cameraStop" class="stop" disabled>Выключить</button></section>
+</div>
+<footer>WEBWIN SAFE BUILDER · Локальное демо · Никакой телеметрии и передачи аудио/видео</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let screenStream=null,cameraStream=null,lastConfig=null;
+function setStatus(s){$('status').textContent=s}
+function stop(stream,video,button){if(stream)stream.getTracks().forEach(t=>t.stop());video.srcObject=null;button.disabled=true}
+$('build').onclick=()=>{lastConfig={name:$('appname').value.trim()||'My WebWin Demo',theme:$('theme').value,deviceLabel:$('device').value.trim()||'Моё устройство',createdAt:new Date().toISOString(),mode:'local-demo',privacy:{camera:'manual browser permission',screen:'manual browser permission',upload:false,remoteControl:false}};$('config').textContent=JSON.stringify(lastConfig,null,2);$('download').disabled=false};
+$('download').onclick=()=>{if(!lastConfig)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(lastConfig,null,2)],{type:'application/json'}));a.href=u;a.download='webwin-config.json';a.click();URL.revokeObjectURL(u)};
+function renderDevices(){let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{}$('devices').textContent=list.length?list.map((x,i)=>(i+1)+'. '+x.label+' — '+x.addedAt).join('\n'):'Список пуст.'}
+$('register').onclick=()=>{let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{};list.push({label:$('device').value.trim()||'Моё устройство',addedAt:new Date().toLocaleString()});localStorage.setItem('webwin-safe-devices',JSON.stringify(list));renderDevices();setStatus('Эта вкладка добавлена в локальный демо-список.')};
+$('clear').onclick=()=>{localStorage.removeItem('webwin-safe-devices');renderDevices();setStatus('Локальный демо-список очищен.')};
+$('screenStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Демонстрация экрана не поддерживается этим браузером.');screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});$('screenVideo').srcObject=screenStream;$('screenStop').disabled=false;$('screenStart').disabled=true;setStatus('Экран показывается только в этой вкладке.');screenStream.getVideoTracks()[0].addEventListener('ended',()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')})}catch(e){setStatus('Не удалось начать показ: '+e.message)}};
+$('screenStop').onclick=()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')};
+$('cameraStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Камера не поддерживается.');cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('cameraVideo').srcObject=cameraStream;$('cameraStop').disabled=false;$('cameraStart').disabled=true;setStatus('Камера включена локально. Видео не отправляется.')}catch(e){setStatus('Доступ к камере не получен: '+e.message)}};
+$('cameraStop').onclick=()=>{stop(cameraStream,$('cameraVideo'),$('cameraStop'));cameraStream=null;$('cameraStart').disabled=false;setStatus('Камера выключена.')};
+renderDevices();
+</script></body></html>
