@@ -75,6 +75,56 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
 </section>
 
 <footer>WEBWIN SAFE BUILDER · Локальное демо · Никакой телеметрии и передачи аудио/видео</footer>
+
+<section class="card" style="margin-top:16px">
+<h2>⑦ EXE SOFTWARE PACK BUILDER</h2>
+<p class="muted">Выбери программы для своего набора WebWin. Сайт создаст манифест набора, а Windows-сборщик подготовит приложение WebWin. Установка сторонних программ выполняется только с их официальных сайтов.</p>
+<div class="grid" id="softwareChoices">
+<label><input type="checkbox" value="minecraft" checked style="width:auto;margin-right:8px">Minecraft Launcher</label>
+<label><input type="checkbox" value="modrinth" checked style="width:auto;margin-right:8px">Modrinth (моды Minecraft)</label>
+<label><input type="checkbox" value="roblox" style="width:auto;margin-right:8px">Roblox</label>
+<label><input type="checkbox" value="roblox-studio" style="width:auto;margin-right:8px">Roblox Studio</label>
+<label><input type="checkbox" value="standoff2" style="width:auto;margin-right:8px">Standoff 2 (официальная страница)</label>
+<label><input type="checkbox" value="obs" style="width:auto;margin-right:8px">OBS Studio</label>
+<label><input type="checkbox" value="7zip" style="width:auto;margin-right:8px">7-Zip</label>
+</div>
+<label for="packName">Название набора</label><input id="packName" maxlength="40" value="My WebWin Pack">
+<button id="makePack">Создать конфигурацию набора</button>
+<button id="getPack" class="secondary" disabled>Скачать конфигурацию</button>
+<a class="btn" href="https://github.com/n89061259-gif/WebWin/actions/workflows/build-windows.yml" target="_blank" rel="noopener">Открыть сборку Windows EXE</a>
+<div class="status" id="packStatus" style="margin-top:10px">Выбери программы и создай конфигурацию.</div>
+<pre id="packPreview">Здесь появится список выбранных программ.</pre>
+<p class="muted">Важно: GitHub Pages не может сам компилировать EXE в браузере. После создания конфигурации открой Windows-сборку и запусти workflow. EXE собирается на сервере GitHub Actions; эта страница не скачивает и не упаковывает чужие установщики внутрь EXE.</p>
+</section>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id); let pack=null;
+ const catalog={
+  minecraft:{name:"Minecraft Launcher",url:"https://www.minecraft.net/download"},
+  modrinth:{name:"Modrinth",url:"https://modrinth.com/app"},
+  roblox:{name:"Roblox",url:"https://www.roblox.com/download"},
+  "roblox-studio":{name:"Roblox Studio",url:"https://create.roblox.com/"},
+  standoff2:{name:"Standoff 2",url:"https://standoff2.com/"},
+  obs:{name:"OBS Studio",url:"https://obsproject.com/download"},
+  "7zip":{name:"7-Zip",url:"https://www.7-zip.org/"}
+ };
+ $("makePack").addEventListener("click",()=>{
+  const selected=[...document.querySelectorAll("#softwareChoices input:checked")].map(x=>catalog[x.value]);
+  if(!selected.length){$("packStatus").textContent="Выбери хотя бы одну программу.";return;}
+  pack={name:$("packName").value.trim()||"My WebWin Pack",platform:"Windows",createdAt:new Date().toISOString(),software:selected,notes:"Официальные страницы загрузки. Установка запускается пользователем.",safeMode:true};
+  $("packPreview").textContent=JSON.stringify(pack,null,2);
+  $("packStatus").textContent="Конфигурация готова: "+selected.length+" программ. Теперь скачай JSON и открой Windows-сборку.";
+  $("getPack").disabled=false;
+ });
+ $("getPack").addEventListener("click",()=>{
+  if(!pack)return;
+  const blob=new Blob([JSON.stringify(pack,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="webwin-software-pack.json";a.click();URL.revokeObjectURL(url);
+ });
+})();
+</script>
+
 </main>
 <script>
 const $=id=>document.getElementById(id);let screenStream=null,cameraStream=null,lastConfig=null;
