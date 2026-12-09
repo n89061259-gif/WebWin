@@ -11,6 +11,7 @@ function createWindow() {
     backgroundColor: "#0b1020",
     autoHideMenuBar: true,
     webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
