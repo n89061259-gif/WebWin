@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101014"><title>KRASH WEBWIN — Builder</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0e12;--panel:#171920;--line:#303440;--muted:#9ba1ad;--red:#e43b4f}
+:root{color-scheme:dark;--bg:#0d0e12;--line:#303440;--muted:#9ba1ad;--red:#e43b4f}
 *{box-sizing:border-box}body{margin:0;padding:24px;background:radial-gradient(ellipse at 70% 0,#35151d,transparent 45%),var(--bg);color:#f3f4f6;font:14px/1.5 "Segoe UI",Arial,sans-serif}
 main{max-width:1100px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f04a5d,#8c1729);font-size:21px;font-weight:900}
@@ -21,8 +21,8 @@ footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
 @media(max-width:600px){body{padding:14px}}
 </style></head>
 <body><main>
-<header><div class="brand"><div class="logo">K</div><div><h1>KRASH WEBWIN · BUILDER</h1><div class="muted">Создание конфигурации и файлов запуска</div></div></div><span class="tag">WINDOWS 11</span></header>
-<div class="notice">Важно: эта страница может создавать загружаемые файлы конфигурации и BAT-запускатель. GitHub Pages не компилирует EXE самостоятельно. Для EXE используется GitHub Actions. Удалённое подключение допускается только к устройствам с явным подтверждением владельца.</div>
+<header><div class="brand"><div class="logo">K</div><div><h1>KRASH WEBWIN · BUILDER</h1><div class="muted">Создание конфигурации и Python-файла запуска</div></div></div><span class="tag">WINDOWS 11</span></header>
+<div class="notice">Builder создаёт обычный Python-файл, который открывает твою веб-панель в браузере. Он не скрывается, не устанавливает автозапуск и не следит за устройством. Для запуска нужен установленный Python.</div>
 <div class="grid">
 <section class="card">
 <h2>01 · Конфигурация приложения</h2>
@@ -33,16 +33,16 @@ footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
 <pre id="configOutput">Нажми «Создать конфигурацию».</pre>
 </section>
 <section class="card">
-<h2>02 · BAT Launcher</h2>
-<p class="muted">Создаёт BAT-файл, который открывает твою веб-панель в браузере. Он не устанавливает скрытые службы и не запускает фоновую слежку.</p>
-<label for="batName">Имя BAT-файла</label><input id="batName" maxlength="32" value="KRASH-WEBWIN">
-<button id="createBat">Скачать BAT</button>
-<div class="status" id="batStatus">Файл ещё не создан.</div>
+<h2>02 · Python Launcher (.py)</h2>
+<p class="muted">Скачивает файл .py. При запуске он откроет KRASH WEBWIN в браузере; процесс Python будет виден в Диспетчере задач, пока выполняется.</p>
+<label for="pyName">Имя Python-файла</label><input id="pyName" maxlength="32" value="KRASH-WEBWIN">
+<button id="createPy">Скачать .py</button>
+<div class="status" id="pyStatus">Файл ещё не создан.</div>
 </section>
 <section class="card">
 <h2>03 · EXE Builder</h2>
 <p class="muted">Сборка EXE запускается на серверах GitHub Actions, а не внутри браузера.</p>
-<div class="status" id="exeStatus">Сначала проверь исходный проект в папке desktop репозитория.</div>
+<div class="status">Для EXE требуется настроенный исходный проект в папке desktop.</div>
 <a class="btn" href="https://github.com/n89061259-gif/WebWin/actions/workflows/build-windows.yml" target="_blank" rel="noopener">Открыть Windows Build ↗</a>
 <a class="btn secondary" href="https://github.com/n89061259-gif/WebWin" target="_blank" rel="noopener">Открыть исходники ↗</a>
 </section>
@@ -66,49 +66,30 @@ footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
 (()=>{
  const $=id=>document.getElementById(id);
  let config=null;
- const catalog={
-  "Minecraft Launcher":"https://www.minecraft.net/download",
-  "Modrinth":"https://modrinth.com/app",
-  "Roblox":"https://www.roblox.com/download",
-  "OBS Studio":"https://obsproject.com/download",
-  "7-Zip":"https://www.7-zip.org/"
- };
+ const catalog={"Minecraft Launcher":"https://www.minecraft.net/download","Modrinth":"https://modrinth.com/app","Roblox":"https://www.roblox.com/download","OBS Studio":"https://obsproject.com/download","7-Zip":"https://www.7-zip.org/"};
  function downloadFile(name,content,type){
-  const blob=new Blob([content],{type});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  $("createConfig").addEventListener("click",()=>{
-  config={
-   name:$("appName").value.trim()||"KRASH WEBWIN",
-   deviceLabel:$("deviceName").value.trim()||"MY-WINDOWS-PC",
-   theme:$("theme").value,
-   platform:"Windows 11",
-   createdAt:new Date().toISOString(),
-   software:[],
-   access:{ownerApprovalRequired:true,hiddenMode:false,remoteControl:false}
-  };
-  $("configOutput").textContent=JSON.stringify(config,null,2);
-  $("downloadConfig").disabled=false;
+  config={name:$("appName").value.trim()||"KRASH WEBWIN",deviceLabel:$("deviceName").value.trim()||"MY-WINDOWS-PC",theme:$("theme").value,platform:"Windows 11",createdAt:new Date().toISOString(),software:[],access:{ownerApprovalRequired:true,hiddenMode:false,remoteControl:false}};
+  $("configOutput").textContent=JSON.stringify(config,null,2);$("downloadConfig").disabled=false;
  });
  $("downloadConfig").addEventListener("click",()=>{
-  if(!config){$("configOutput").textContent="Сначала создай конфигурацию.";return;}
+  if(!config)return;
   downloadFile("krash-webwin-config.json",JSON.stringify(config,null,2),"application/json");
  });
- $("createBat").addEventListener("click",()=>{
-  const name=($("batName").value.trim()||"KRASH-WEBWIN").replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,32);
-  const bat='@echo off\r\nchcp 65001 >nul\r\ntitle '+name+'\r\necho Opening KRASH WEBWIN...\r\nstart "" "https://n89061259-gif.github.io/WebWin/"\r\n';
-  downloadFile(name+".bat",bat,"application/octet-stream");
-  $("batStatus").textContent="Готово: "+name+".bat скачан. Запуск откроет веб-панель.";
+ $("createPy").addEventListener("click",()=>{
+  const name=($("pyName").value.trim()||"KRASH-WEBWIN").replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,32);
+  const py='import webbrowser\n\nURL = "https://n89061259-gif.github.io/WebWin/"\nprint("Opening KRASH WEBWIN in your browser...")\nwebbrowser.open(URL)\n';
+  downloadFile(name+".py",py,"text/x-python");
+  $("pyStatus").textContent="Готово: "+name+".py скачан. Запусти его командой python "+name+".py.";
  });
  $("savePack").addEventListener("click",()=>{
   if(!config){$("packStatus").textContent="Сначала создай конфигурацию в первом блоке.";return;}
-  const selected=[...document.querySelectorAll("#softwareChoices input:checked")].map(x=>({name:x.value,url:catalog[x.value]}));
-  config.software=selected;
+  config.software=[...document.querySelectorAll("#softwareChoices input:checked")].map(x=>({name:x.value,url:catalog[x.value]}));
   $("configOutput").textContent=JSON.stringify(config,null,2);
-  $("packStatus").textContent="Добавлено программ: "+selected.length+". Теперь можно скачать JSON.";
+  $("packStatus").textContent="Добавлено программ: "+config.software.length+". Теперь можно скачать JSON.";
  });
 })();
 </script>
