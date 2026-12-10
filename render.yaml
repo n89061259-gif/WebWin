@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: krash-webwin-relay
+    runtime: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AGENT_TOKEN
+        generateValue: true
+      - key: VIEWER_TOKEN
+        generateValue: true
