@@ -1,0 +1,1 @@
+websocket-client==1.8.0\nmss==10.0.0\nPillow==11.1.0\n
