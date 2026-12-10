@@ -1,147 +1,81 @@
-<!DOCTYPE html>
-<html lang="ru"><head>
+<!doctype html>
+<html lang="ru">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WEBWIN — панель компьютера</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>KRASH WEBWIN — Control Center</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:linear-gradient(160deg,#0b0f17,#141c2b 60%,#0d1320);color:#e8eef5;
-font-family:'Segoe UI',Arial,sans-serif;padding:20px;min-height:100vh}
-.wrap{max-width:1000px;margin:0 auto}
-header{text-align:center;padding:24px 0 10px}
-h1{font-size:28px;background:linear-gradient(90deg,#7fd4ff,#b48bff);-webkit-background-clip:text;
--webkit-text-fill-color:transparent;display:inline-block}
-.sub{color:#7a8ba3;font-size:13px;margin-top:6px}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(127,212,255,.15);
-border-radius:16px;padding:18px;margin:18px 0;backdrop-filter:blur(6px)}
-.card h2{font-size:17px;color:#7fd4ff;margin-bottom:12px}
-img{width:100%;border-radius:12px;border:1px solid rgba(127,212,255,.2)}
-.btn{display:inline-block;background:linear-gradient(90deg,#1c6fbd,#7a3fd4);color:#fff;
-padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 4px 4px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:6px 8px;border-bottom:1px solid rgba(127,212,255,.1);text-align:left}
-th{color:#7fd4ff}
-a.x{color:#ff6b6b;font-weight:700;text-decoration:none}
-pre{background:rgba(0,0,0,.35);padding:12px;border-radius:12px;white-space:pre-wrap;
-font-size:12px;line-height:1.6;max-height:260px;overflow:auto}
-.feed div{padding:4px 0;border-bottom:1px dashed rgba(127,212,255,.08);font-size:13px}
-.foot{text-align:center;color:#5a6b80;font-size:11px;padding:20px 0}
+:root{color-scheme:dark;--bg:#0d0e12;--panel:#15171e;--panel2:#1b1e27;--line:#292d38;--text:#f2f3f5;--muted:#9298a5;--red:#e43b4f;--red2:#a91f32;--green:#55c98b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#3b1720 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",Arial,sans-serif}
+.shell{max-width:1280px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:4px 0 20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#f04a5d,#8c1729);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 28px #d52d4438}
+h1{font-size:19px;letter-spacing:1.6px;margin:0}.subtitle{font-size:12px;color:var(--muted)}
+.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid #3b414e;border-radius:99px;padding:7px 11px;color:#c5cad3;font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d69b45;margin-right:6px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;margin-top:22px}.side,.card{background:linear-gradient(180deg,#191b23,#14161c);border:1px solid var(--line);border-radius:15px}
+.side{padding:14px;height:max-content}.navlabel{color:#697180;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:10px}.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#b9bfca;text-decoration:none;margin:3px 0}.nav.active{background:#3a1c24;color:#fff;border:1px solid #6d2937}.nav span{width:19px;text-align:center;color:#ef6574}.sidefoot{border-top:1px solid var(--line);margin-top:14px;padding:14px 8px 3px;color:var(--muted);font-size:11px}
+main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:3px 0 17px}.heading h2{margin:0;font-size:22px}.muted{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.stat{padding:17px}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:25px;font-weight:700;margin:6px 0}.statnote{font-size:11px;color:var(--muted)}
+.card{padding:18px;margin-top:14px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.card h3{margin:0;font-size:15px}.tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:#b9bfca}.tag.warn{color:#e8b36b;border-color:#59452b}
+.device{display:flex;align-items:center;gap:12px;padding:13px;background:#111319;border:1px solid var(--line);border-radius:11px}.deviceicon{width:38px;height:38px;border-radius:10px;background:#29202a;display:grid;place-items:center;color:#f06b79;font-size:18px}.deviceinfo{flex:1}.deviceinfo b{display:block}.deviceinfo small{color:var(--muted)}.status{font-size:11px;color:#e8b36b}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid #71303b;background:linear-gradient(180deg,#c83246,#922034);color:white;padding:10px 14px;border-radius:9px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.btn.secondary{background:#20232c;border-color:#363b48;color:#e1e4e9}.btn:disabled{opacity:.45;cursor:not-allowed}
+.preview{background:#090a0e;border:1px dashed #3c414c;border-radius:11px;min-height:230px;display:grid;place-items:center;overflow:hidden}.preview video{width:100%;max-height:520px;display:none;background:#000}.placeholder{text-align:center;padding:25px;color:var(--muted)}.placeholder strong{display:block;color:#e1e3e8;margin:8px 0}
+.notice{border-left:3px solid var(--red);background:#21171c;padding:12px 14px;border-radius:7px;color:#c8c0c3;font-size:12px;margin-top:14px}
+.links{display:flex;gap:14px;flex-wrap:wrap}.links a{color:#e77b88;text-decoration:none;font-size:12px}
+footer{text-align:center;color:#626977;font-size:11px;padding:22px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav{white-space:nowrap}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shell{padding:14px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.grid{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
 </style>
-</head><body>
-<div class="wrap">
-<header>
-<h1>🖥️ WEBWIN</h1>
-<div class="sub">панель компьютера · обновление каждые 15 сек</div>
-<div style="margin-top:16px"><a class="btn" href="builder.html">🛠 Открыть Builder</a></div>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">K</div><div><h1>KRASH WEBWIN</h1><div class="subtitle">REMOTE CONTROL CENTER</div></div></div>
+ <div class="topright"><span class="pill"><i class="dot"></i>Сервер не подключён</span><span class="pill">WEB PANEL · v2</span></div>
 </header>
-
-<div class="card">
-<h2>🖥️ Экран ПК</h2>
-<img id="scr" src="screenshot.png">
+<div class="layout">
+ <aside class="side">
+  <div class="navlabel">WORKSPACE</div>
+  <a class="nav active" href="#dashboard"><span>▦</span>Dashboard</a>
+  <a class="nav" href="#devices"><span>▣</span>Devices</a>
+  <a class="nav" href="#screen"><span>◫</span>Live Screen</a>
+  <a class="nav" href="#system"><span>⌁</span>System Monitor</a>
+  <a class="nav" href="builder.html"><span>⚒</span>Builder</a>
+  <div class="sidefoot">KRASH WEBWIN<br>Доступ только владельцу</div>
+ </aside>
+ <main id="dashboard">
+  <div class="heading"><div><h2>Dashboard</h2><div class="muted small">Обзор подключений и состояния панели</div></div><span class="tag warn">Требуется настройка сервера</span></div>
+  <section class="grid">
+   <div class="card stat"><div class="statlabel">Подключённые устройства</div><div class="statvalue">0</div><div class="statnote">Нет активных сессий</div></div>
+   <div class="card stat"><div class="statlabel">Статус сервера</div><div class="statvalue" style="color:#e8b36b">OFFLINE</div><div class="statnote">GitHub Pages — только веб-интерфейс</div></div>
+   <div class="card stat"><div class="statlabel">Защита</div><div class="statvalue" style="font-size:20px">CONSENT</div><div class="statnote">Подключение с подтверждением на ПК</div></div>
+  </section>
+  <section class="card" id="devices">
+   <div class="cardhead"><h3>▣ Устройства</h3><span class="tag">0 устройств</span></div>
+   <div class="device"><div class="deviceicon">▣</div><div class="deviceinfo"><b>Нет подключённых ПК</b><small>Установи отдельный клиент и настрой защищённый сервер связи.</small></div><span class="status">OFFLINE</span></div>
+   <div class="notice">Эта страница пока является веб-панелью. GitHub Pages не запускает Python-клиенты и не принимает WebSocket-соединения от компьютеров. Для реального удалённого просмотра нужен отдельный сервер и клиент с видимым подтверждением подключения.</div>
+  </section>
+  <section class="card" id="screen">
+   <div class="cardhead"><h3>◫ Live Screen</h3><span class="tag">Локальный предпросмотр</span></div>
+   <div class="preview"><div class="placeholder" id="placeholder">◫<strong>Экран пока не выбран</strong><span class="small">Можно проверить демонстрацию экрана этого компьютера. Видео останется в этой вкладке.</span></div><video id="screenVideo" autoplay playsinline muted></video></div>
+   <div class="actions" style="margin-top:12px"><button class="btn" id="startScreen">Выбрать экран</button><button class="btn secondary" id="stopScreen" disabled>Остановить</button></div>
+  </section>
+  <section class="grid" id="system">
+   <div class="card"><div class="cardhead"><h3>⌁ System Monitor</h3><span class="tag">Браузер</span></div><div class="muted small">ОС браузера</div><b id="os">Определение…</b><div class="muted small" style="margin-top:12px">Размер окна</div><b id="viewport">—</b></div>
+   <div class="card"><div class="cardhead"><h3>⚒ Builder</h3><span class="tag">Конфигурация</span></div><p class="muted small">Открой отдельную страницу Builder для безопасной конфигурации и инструкций по сборке.</p><a class="btn secondary" href="builder.html">Открыть Builder ↗</a></div>
+   <div class="card"><div class="cardhead"><h3>⌘ Документация</h3><span class="tag">Setup</span></div><p class="muted small">Для удалённого доступа нужен отдельный сервер сигнализации/передачи и подтверждение на управляемом ПК.</p><div class="links"><a href="https://github.com/n89061259-gif/WebWin">GitHub repository ↗</a><a href="https://pages.github.com/">GitHub Pages ↗</a></div></div>
+  </section>
+ </main>
 </div>
-
-<div class="card">
-<h2>📷 Камера</h2>
-<img id="cam" src="camera.jpg">
-</div>
-
-<div class="card">
-<h2>🔔 Что происходит на ПК</h2>
-<div class="feed"><div>[06.12 20:13:00] 🖥️ Панель запущена — ПК онлайн</div><div></div></div>
-</div>
-
-<div class="card">
-<h2>⚙️ Управление ПК</h2>
-<a class="btn" href="https://github.com/n89061259-gif/WebWin/edit/main/cmd.txt">Панель управления</a>
-<p style="font-size:12px;color:#8fa;margin-top:8px">Команды (пишите одну в cmd.txt):<br>выкл, сон, перезагрузка, отмена, блок, выход, скрин, открой X, roblox, закрой X, скажи X, сайт X, папка, громче, тише, мут, пауза, плей, далее, назад</p>
-</div>
-
-<div class="card">
-<h2>📋 Процессы (топ-60 по памяти)</h2>
-<table>
-<tr><th>ID</th><th>Имя</th><th>Память</th><th></th></tr>
-<tr><td>7228</td><td>browser.exe</td><td>409 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>16740</td><td>browser.exe</td><td>379 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>14468</td><td>incy.exe</td><td>300 МБ</td><td><a class='x' href='#' onclick="killcmd('incy.exe')">X</a></td></tr>
-<tr><td>10740</td><td>QtWebEngineProcess.exe</td><td>224 МБ</td><td><a class='x' href='#' onclick="killcmd('QtWebEngineProcess.exe')">X</a></td></tr>
-<tr><td>14172</td><td>browser.exe</td><td>222 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>3012</td><td>Voicemod.exe</td><td>221 МБ</td><td><a class='x' href='#' onclick="killcmd('Voicemod.exe')">X</a></td></tr>
-<tr><td>7768</td><td>browser.exe</td><td>217 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>10880</td><td>explorer.exe</td><td>200 МБ</td><td><a class='x' href='#' onclick="killcmd('explorer.exe')">X</a></td></tr>
-<tr><td>18092</td><td>browser.exe</td><td>182 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>4056</td><td>MsMpEng.exe</td><td>176 МБ</td><td><a class='x' href='#' onclick="killcmd('MsMpEng.exe')">X</a></td></tr>
-<tr><td>2508</td><td>MemCompression</td><td>172 МБ</td><td><a class='x' href='#' onclick="killcmd('MemCompression')">X</a></td></tr>
-<tr><td>11084</td><td>incy.exe</td><td>166 МБ</td><td><a class='x' href='#' onclick="killcmd('incy.exe')">X</a></td></tr>
-<tr><td>15268</td><td>browser.exe</td><td>157 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>9508</td><td>AyuGram.exe</td><td>155 МБ</td><td><a class='x' href='#' onclick="killcmd('AyuGram.exe')">X</a></td></tr>
-<tr><td>7196</td><td>explorer.exe</td><td>148 МБ</td><td><a class='x' href='#' onclick="killcmd('explorer.exe')">X</a></td></tr>
-<tr><td>14028</td><td>AMDRSServ.exe</td><td>147 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSServ.exe')">X</a></td></tr>
-<tr><td>15072</td><td>AyuGram.exe</td><td>142 МБ</td><td><a class='x' href='#' onclick="killcmd('AyuGram.exe')">X</a></td></tr>
-<tr><td>5736</td><td>browser.exe</td><td>125 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>15820</td><td>browser.exe</td><td>124 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>9872</td><td>browser.exe</td><td>116 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>11712</td><td>msedge.exe</td><td>108 МБ</td><td><a class='x' href='#' onclick="killcmd('msedge.exe')">X</a></td></tr>
-<tr><td>11684</td><td>browser.exe</td><td>105 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>6212</td><td>AMDRSServ.exe</td><td>104 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSServ.exe')">X</a></td></tr>
-<tr><td>2676</td><td>browser.exe</td><td>101 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>7956</td><td>SearchHost.exe</td><td>94 МБ</td><td><a class='x' href='#' onclick="killcmd('SearchHost.exe')">X</a></td></tr>
-<tr><td>6908</td><td>dwm.exe</td><td>90 МБ</td><td><a class='x' href='#' onclick="killcmd('dwm.exe')">X</a></td></tr>
-<tr><td>10920</td><td>SearchHost.exe</td><td>86 МБ</td><td><a class='x' href='#' onclick="killcmd('SearchHost.exe')">X</a></td></tr>
-<tr><td>15808</td><td>browser.exe</td><td>86 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>8756</td><td>browser.exe</td><td>77 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>9876</td><td>browser.exe</td><td>76 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>10840</td><td>StartMenuExperienceHost.exe</td><td>76 МБ</td><td><a class='x' href='#' onclick="killcmd('StartMenuExperienceHost.exe')">X</a></td></tr>
-<tr><td>16492</td><td>browser.exe</td><td>75 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>7540</td><td>browser.exe</td><td>72 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>1772</td><td>dwm.exe</td><td>64 МБ</td><td><a class='x' href='#' onclick="killcmd('dwm.exe')">X</a></td></tr>
-<tr><td>156</td><td>Registry</td><td>63 МБ</td><td><a class='x' href='#' onclick="killcmd('Registry')">X</a></td></tr>
-<tr><td>9636</td><td>browser.exe</td><td>58 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>14016</td><td>ShellExperienceHost.exe</td><td>58 МБ</td><td><a class='x' href='#' onclick="killcmd('ShellExperienceHost.exe')">X</a></td></tr>
-<tr><td>7932</td><td>StartMenuExperienceHost.exe</td><td>57 МБ</td><td><a class='x' href='#' onclick="killcmd('StartMenuExperienceHost.exe')">X</a></td></tr>
-<tr><td>14216</td><td>ShellExperienceHost.exe</td><td>56 МБ</td><td><a class='x' href='#' onclick="killcmd('ShellExperienceHost.exe')">X</a></td></tr>
-<tr><td>10164</td><td>TextInputHost.exe</td><td>54 МБ</td><td><a class='x' href='#' onclick="killcmd('TextInputHost.exe')">X</a></td></tr>
-<tr><td>13392</td><td>browser.exe</td><td>54 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>3616</td><td>IndexingManager.exe</td><td>52 МБ</td><td><a class='x' href='#' onclick="killcmd('IndexingManager.exe')">X</a></td></tr>
-<tr><td>13144</td><td>Читы Роблокс.exe</td><td>51 МБ</td><td><a class='x' href='#' onclick="killcmd('Читы Роблокс.exe')">X</a></td></tr>
-<tr><td>17108</td><td>LogonUI.exe</td><td>51 МБ</td><td><a class='x' href='#' onclick="killcmd('LogonUI.exe')">X</a></td></tr>
-<tr><td>1628</td><td>browser.exe</td><td>48 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>2060</td><td>browser.exe</td><td>48 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>4676</td><td>AMDRSSrcExt.exe</td><td>47 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSSrcExt.exe')">X</a></td></tr>
-<tr><td>8420</td><td>AMDRSSrcExt.exe</td><td>45 МБ</td><td><a class='x' href='#' onclick="killcmd('AMDRSSrcExt.exe')">X</a></td></tr>
-<tr><td>13288</td><td>LockApp.exe</td><td>42 МБ</td><td><a class='x' href='#' onclick="killcmd('LockApp.exe')">X</a></td></tr>
-<tr><td>9248</td><td>LockApp.exe</td><td>41 МБ</td><td><a class='x' href='#' onclick="killcmd('LockApp.exe')">X</a></td></tr>
-<tr><td>3736</td><td>svchost.exe</td><td>38 МБ</td><td><a class='x' href='#' onclick="killcmd('svchost.exe')">X</a></td></tr>
-<tr><td>7732</td><td>SearchIndexer.exe</td><td>38 МБ</td><td><a class='x' href='#' onclick="killcmd('SearchIndexer.exe')">X</a></td></tr>
-<tr><td>4112</td><td>OfficeClickToRun.exe</td><td>37 МБ</td><td><a class='x' href='#' onclick="killcmd('OfficeClickToRun.exe')">X</a></td></tr>
-<tr><td>5048</td><td>RuntimeBroker.exe</td><td>35 МБ</td><td><a class='x' href='#' onclick="killcmd('RuntimeBroker.exe')">X</a></td></tr>
-<tr><td>6576</td><td>msedge.exe</td><td>35 МБ</td><td><a class='x' href='#' onclick="killcmd('msedge.exe')">X</a></td></tr>
-<tr><td>11360</td><td>RuntimeBroker.exe</td><td>35 МБ</td><td><a class='x' href='#' onclick="killcmd('RuntimeBroker.exe')">X</a></td></tr>
-<tr><td>2892</td><td>browser.exe</td><td>34 МБ</td><td><a class='x' href='#' onclick="killcmd('browser.exe')">X</a></td></tr>
-<tr><td>14576</td><td>python.exe</td><td>34 МБ</td><td><a class='x' href='#' onclick="killcmd('python.exe')">X</a></td></tr>
-<tr><td>9880</td><td>sihost.exe</td><td>33 МБ</td><td><a class='x' href='#' onclick="killcmd('sihost.exe')">X</a></td></tr>
-<tr><td>10332</td><td>svchost.exe</td><td>32 МБ</td><td><a class='x' href='#' onclick="killcmd('svchost.exe')">X</a></td></tr>
-</table>
-</div>
-
-<div class="card">
-<h2>📜 История команд</h2>
-<pre>(пусто)</pre>
-</div>
-
-<div class="foot">WEBWIN · страница обновляется сама</div>
+<footer>KRASH WEBWIN · Управляй только устройствами, на которых у тебя есть разрешение.</footer>
 </div>
 <script>
-function bust(id, name){
-  var el = document.getElementById(id);
-  if(el) el.src = name + "?t=" + Date.now();
-}
-setInterval(function(){
-  bust("scr", "screenshot.png");
-  bust("cam", "camera.jpg");
-}, 15 * 1000);
-function killcmd(name){
-  var t = prompt("Команда закрытия:", "закрой " + name);
-  if(t) window.open("https://github.com/n89061259-gif/WebWin/edit/main/cmd.txt");
-}
+const video=document.getElementById('screenVideo'),placeholder=document.getElementById('placeholder'),start=document.getElementById('startScreen'),stop=document.getElementById('stopScreen');let stream=null;
+document.getElementById('os').textContent=navigator.userAgentData?.platform||navigator.platform||'Недоступно';
+document.getElementById('viewport').textContent=innerWidth+' × '+innerHeight+' px';
+start.addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('Браузер не поддерживает демонстрацию экрана');stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});video.srcObject=stream;video.style.display='block';placeholder.style.display='none';start.disabled=true;stop.disabled=false;stream.getVideoTracks()[0].addEventListener('ended',endShare)}catch(e){alert('Не удалось начать демонстрацию: '+e.message)}});
+function endShare(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';placeholder.style.display='block';start.disabled=false;stop.disabled=true}
+stop.addEventListener('click',endShare);
 </script>
-</body></html>
+</body>
+</html>
