@@ -2,150 +2,114 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebWin — Safe Builder</title>
+<meta name="theme-color" content="#101014"><title>KRASH WEBWIN — Builder</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--line:#263754;--muted:#91a2bd;--blue:#69c8ff;--purple:#a98bff;--green:#65d6a0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746,var(--bg) 60%);color:#eaf1ff;font:15px/1.5 Segoe UI,Arial,sans-serif;padding:24px}
-main{max-width:1050px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-h1{font-size:27px;margin:0;background:linear-gradient(90deg,var(--blue),var(--purple));color:transparent;background-clip:text}
-.sub,.muted{color:var(--muted);font-size:13px}.tag{border:1px solid #28644d;color:var(--green);padding:5px 10px;border-radius:20px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:15px}.card{background:#131c30eF;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003}
-h2{font-size:17px;margin:0 0 12px;color:var(--blue)}label{display:block;color:#b9c8df;font-size:13px;margin:10px 0 5px}
-input,select{width:100%;background:#0b1426;border:1px solid #344767;border-radius:9px;padding:11px;color:#fff}
-button,.btn{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(90deg,#1769a8,#6844b8);color:white;font-weight:600;cursor:pointer;margin:5px 5px 0 0}
-button.secondary{background:#253650}button.stop{background:#743c4b}button:disabled{opacity:.45;cursor:not-allowed}
-video{width:100%;background:#080d17;border-radius:10px;min-height:145px;max-height:260px;object-fit:contain}
-.status{padding:10px;background:#0b1426;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px;min-height:40px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1426;border:1px solid var(--line);padding:12px;border-radius:9px;color:#c9dcf5;min-height:70px}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
+:root{color-scheme:dark;--bg:#0d0e12;--panel:#171920;--line:#303440;--muted:#9ba1ad;--red:#e43b4f}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:radial-gradient(ellipse at 70% 0,#35151d,transparent 45%),var(--bg);color:#f3f4f6;font:14px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f04a5d,#8c1729);font-size:21px;font-weight:900}
+h1{font-size:21px;letter-spacing:1.2px;margin:0}.muted{color:var(--muted);font-size:12px}.tag{border:1px solid #6c3540;color:#f08b98;padding:5px 10px;border-radius:99px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.card{background:linear-gradient(180deg,#1b1e27,#15171e);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:15px;margin:0 0 12px;color:#f07886}label{display:block;color:#c5c9d1;font-size:12px;margin:11px 0 5px}
+input,select{width:100%;padding:10px;background:#0f1117;border:1px solid #383d49;border-radius:8px;color:#fff}
+.check{display:flex;align-items:center;gap:9px;margin:9px 0}.check input{width:auto}
+button,.btn{display:inline-block;border:0;border-radius:8px;padding:10px 13px;background:linear-gradient(90deg,#c83246,#922034);color:#fff;font-weight:650;cursor:pointer;text-decoration:none;margin:5px 5px 0 0}
+button.secondary,.btn.secondary{background:#292d37;border:1px solid #3a404d}button:disabled{opacity:.4;cursor:not-allowed}
+pre,.status{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1016;border:1px solid #303541;border-radius:9px;padding:12px;color:#d4d8e0;min-height:42px;font-size:12px}
+.notice{border-left:3px solid var(--red);background:#24171c;padding:12px;border-radius:7px;color:#d1c5c8;font-size:12px;margin:14px 0}
+footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
+@media(max-width:600px){body{padding:14px}}
 </style></head>
 <body><main>
-<header><div><h1>◈ WEBWIN SAFE BUILDER</h1><div class="sub">Демонстрационная панель · локальная работа в браузере</div></div><span class="tag">● Без скрытого доступа</span></header>
-<div class="card" style="margin-bottom:15px"><b>Важно о приватности</b><p class="muted">Это безопасный конструктор интерфейса. Камера и демонстрация экрана включаются только после нажатия кнопки и системного разрешения браузера. Видео остаётся в этом окне и никуда не отправляется. Страница не управляет чужими устройствами и не завершает процессы.</p></div>
-<section class="card" style="margin-top:16px">
-<h2>⑦ EXE SOFTWARE PACK BUILDER</h2>
-<p class="muted">Выбери программы для своего набора WebWin. Сайт создаст манифест набора, а Windows-сборщик подготовит приложение WebWin. Установка сторонних программ выполняется только с их официальных сайтов.</p>
-<div class="grid" id="softwareChoices">
-<label><input type="checkbox" value="minecraft" checked style="width:auto;margin-right:8px">Minecraft Launcher</label>
-<label><input type="checkbox" value="modrinth" checked style="width:auto;margin-right:8px">Modrinth (моды Minecraft)</label>
-<label><input type="checkbox" value="roblox" style="width:auto;margin-right:8px">Roblox</label>
-<label><input type="checkbox" value="roblox-studio" style="width:auto;margin-right:8px">Roblox Studio</label>
-<label><input type="checkbox" value="standoff2" style="width:auto;margin-right:8px">Standoff 2 (официальная страница)</label>
-<label><input type="checkbox" value="obs" style="width:auto;margin-right:8px">OBS Studio</label>
-<label><input type="checkbox" value="7zip" style="width:auto;margin-right:8px">7-Zip</label>
-</div>
-<label for="packName">Название набора</label><input id="packName" maxlength="40" value="My WebWin Pack">
-<button id="makePack">Создать конфигурацию набора</button>
-<button id="getPack" class="secondary" disabled>Скачать конфигурацию</button>
-<a class="btn" href="https://github.com/n89061259-gif/WebWin/actions/workflows/build-windows.yml" target="_blank" rel="noopener">Открыть сборку Windows EXE</a>
-<div class="status" id="packStatus" style="margin-top:10px">Выбери программы и создай конфигурацию.</div>
-<pre id="packPreview">Здесь появится список выбранных программ.</pre>
-<p class="muted">Важно: GitHub Pages не может сам компилировать EXE в браузере. После создания конфигурации открой Windows-сборку и запусти workflow. EXE собирается на сервере GitHub Actions; эта страница не скачивает и не упаковывает чужие установщики внутрь EXE.</p>
+<header><div class="brand"><div class="logo">K</div><div><h1>KRASH WEBWIN · BUILDER</h1><div class="muted">Создание конфигурации и файлов запуска</div></div></div><span class="tag">WINDOWS 11</span></header>
+<div class="notice">Важно: эта страница может создавать загружаемые файлы конфигурации и BAT-запускатель. GitHub Pages не компилирует EXE самостоятельно. Для EXE используется GitHub Actions. Удалённое подключение допускается только к устройствам с явным подтверждением владельца.</div>
+<div class="grid">
+<section class="card">
+<h2>01 · Конфигурация приложения</h2>
+<label for="appName">Название приложения</label><input id="appName" maxlength="40" value="KRASH WEBWIN">
+<label for="deviceName">Имя своего компьютера</label><input id="deviceName" maxlength="40" value="MY-WINDOWS-PC">
+<label for="theme">Тема</label><select id="theme"><option value="krash-red">KRASH Red</option><option value="midnight">Midnight</option></select>
+<button id="createConfig">Создать конфигурацию</button><button class="secondary" id="downloadConfig" disabled>Скачать JSON</button>
+<pre id="configOutput">Нажми «Создать конфигурацию».</pre>
 </section>
+<section class="card">
+<h2>02 · BAT Launcher</h2>
+<p class="muted">Создаёт BAT-файл, который открывает твою веб-панель в браузере. Он не устанавливает скрытые службы и не запускает фоновую слежку.</p>
+<label for="batName">Имя BAT-файла</label><input id="batName" maxlength="32" value="KRASH-WEBWIN">
+<button id="createBat">Скачать BAT</button>
+<div class="status" id="batStatus">Файл ещё не создан.</div>
+</section>
+<section class="card">
+<h2>03 · EXE Builder</h2>
+<p class="muted">Сборка EXE запускается на серверах GitHub Actions, а не внутри браузера.</p>
+<div class="status" id="exeStatus">Сначала проверь исходный проект в папке desktop репозитория.</div>
+<a class="btn" href="https://github.com/n89061259-gif/WebWin/actions/workflows/build-windows.yml" target="_blank" rel="noopener">Открыть Windows Build ↗</a>
+<a class="btn secondary" href="https://github.com/n89061259-gif/WebWin" target="_blank" rel="noopener">Открыть исходники ↗</a>
+</section>
+<section class="card">
+<h2>04 · Состав набора</h2>
+<p class="muted">Выбери официальные приложения, для которых нужно сохранить ссылки в конфигурации.</p>
+<div id="softwareChoices">
+<label class="check"><input type="checkbox" value="Minecraft Launcher" checked> Minecraft Launcher</label>
+<label class="check"><input type="checkbox" value="Modrinth"> Modrinth</label>
+<label class="check"><input type="checkbox" value="Roblox"> Roblox</label>
+<label class="check"><input type="checkbox" value="OBS Studio"> OBS Studio</label>
+<label class="check"><input type="checkbox" value="7-Zip"> 7-Zip</label>
+</div>
+<button class="secondary" id="savePack">Добавить в конфигурацию</button>
+<div class="status" id="packStatus">Список программ пока не добавлен.</div>
+</section>
+</div>
+<footer>KRASH WEBWIN BUILDER · Сборка и настройка собственного приложения</footer>
+</main>
 <script>
 (()=>{
- const $=id=>document.getElementById(id); let pack=null;
+ const $=id=>document.getElementById(id);
+ let config=null;
  const catalog={
-  minecraft:{name:"Minecraft Launcher",url:"https://www.minecraft.net/download"},
-  modrinth:{name:"Modrinth",url:"https://modrinth.com/app"},
-  roblox:{name:"Roblox",url:"https://www.roblox.com/download"},
-  "roblox-studio":{name:"Roblox Studio",url:"https://create.roblox.com/"},
-  standoff2:{name:"Standoff 2",url:"https://standoff2.com/"},
-  obs:{name:"OBS Studio",url:"https://obsproject.com/download"},
-  "7zip":{name:"7-Zip",url:"https://www.7-zip.org/"}
+  "Minecraft Launcher":"https://www.minecraft.net/download",
+  "Modrinth":"https://modrinth.com/app",
+  "Roblox":"https://www.roblox.com/download",
+  "OBS Studio":"https://obsproject.com/download",
+  "7-Zip":"https://www.7-zip.org/"
  };
- $("makePack").addEventListener("click",()=>{
-  const selected=[...document.querySelectorAll("#softwareChoices input:checked")].map(x=>catalog[x.value]);
-  if(!selected.length){$("packStatus").textContent="Выбери хотя бы одну программу.";return;}
-  pack={name:$("packName").value.trim()||"My WebWin Pack",platform:"Windows",createdAt:new Date().toISOString(),software:selected,notes:"Официальные страницы загрузки. Установка запускается пользователем.",safeMode:true};
-  $("packPreview").textContent=JSON.stringify(pack,null,2);
-  $("packStatus").textContent="Конфигурация готова: "+selected.length+" программ. Теперь скачай JSON и открой Windows-сборку.";
-  $("getPack").disabled=false;
+ function downloadFile(name,content,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ $("createConfig").addEventListener("click",()=>{
+  config={
+   name:$("appName").value.trim()||"KRASH WEBWIN",
+   deviceLabel:$("deviceName").value.trim()||"MY-WINDOWS-PC",
+   theme:$("theme").value,
+   platform:"Windows 11",
+   createdAt:new Date().toISOString(),
+   software:[],
+   access:{ownerApprovalRequired:true,hiddenMode:false,remoteControl:false}
+  };
+  $("configOutput").textContent=JSON.stringify(config,null,2);
+  $("downloadConfig").disabled=false;
  });
- $("getPack").addEventListener("click",()=>{
-  if(!pack)return;
-  const blob=new Blob([JSON.stringify(pack,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="webwin-software-pack.json";a.click();URL.revokeObjectURL(url);
+ $("downloadConfig").addEventListener("click",()=>{
+  if(!config){$("configOutput").textContent="Сначала создай конфигурацию.";return;}
+  downloadFile("krash-webwin-config.json",JSON.stringify(config,null,2),"application/json");
+ });
+ $("createBat").addEventListener("click",()=>{
+  const name=($("batName").value.trim()||"KRASH-WEBWIN").replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,32);
+  const bat='@echo off\r\nchcp 65001 >nul\r\ntitle '+name+'\r\necho Opening KRASH WEBWIN...\r\nstart "" "https://n89061259-gif.github.io/WebWin/"\r\n';
+  downloadFile(name+".bat",bat,"application/octet-stream");
+  $("batStatus").textContent="Готово: "+name+".bat скачан. Запуск откроет веб-панель.";
+ });
+ $("savePack").addEventListener("click",()=>{
+  if(!config){$("packStatus").textContent="Сначала создай конфигурацию в первом блоке.";return;}
+  const selected=[...document.querySelectorAll("#softwareChoices input:checked")].map(x=>({name:x.value,url:catalog[x.value]}));
+  config.software=selected;
+  $("configOutput").textContent=JSON.stringify(config,null,2);
+  $("packStatus").textContent="Добавлено программ: "+selected.length+". Теперь можно скачать JSON.";
  });
 })();
 </script>
-<div class="grid">
-<section class="card"><h2>① Конфигурация приложения</h2>
-<label for="appname">Название</label><input id="appname" maxlength="40" value="My WebWin Demo">
-<label for="theme">Тема</label><select id="theme"><option value="midnight">Midnight Blue</option><option value="violet">Violet</option><option value="light">Light</option></select>
-<label for="device">Имя устройства (метка)</label><input id="device" maxlength="40" value="Мой компьютер">
-<button id="build">Создать конфигурацию</button><button id="download" class="secondary" disabled>Скачать JSON</button>
-<pre id="config">Нажми «Создать конфигурацию».</pre></section>
-<section class="card"><h2>② Локальный статус</h2><div class="status" id="status">Готово. Никаких устройств не подключено.</div>
-<p class="muted">Эта демо-страница не обнаруживает удалённые ПК. Статус относится только к текущей вкладке.</p>
-<button id="register">Добавить эту вкладку в демо-список</button><button id="clear" class="secondary">Очистить список</button>
-<pre id="devices">Список пуст.</pre></section>
-<section class="card"><h2>③ Демонстрация экрана</h2><video id="screenVideo" autoplay playsinline muted></video><p class="muted">Браузер покажет системное окно выбора экрана или окна.</p>
-<button id="screenStart">Запросить показ экрана</button><button id="screenStop" class="stop" disabled>Остановить</button></section>
-<section class="card"><h2>⑤ Скачать BAT-запускатель</h2>
-<p class="muted">Создаёт обычный BAT-файл, который открывает WebWin в браузере. Это не фоновый агент и не средство удалённого наблюдения.</p>
-<label for="batname">Имя файла</label><input id="batname" maxlength="32" value="WebWin-Launcher">
-<button id="makeBat">Скачать BAT</button><div class="status" id="batstatus">BAT ещё не создан.</div></section>
-<section class="card"><h2>④ Камера</h2><video id="cameraVideo" autoplay playsinline muted></video><p class="muted">Камера включается только после отдельного разрешения браузера.</p>
-<button id="cameraStart">Разрешить камеру</button><button id="cameraStop" class="stop" disabled>Выключить</button></section>
-</div>
-
-<section class="card" style="grid-column:1/-1">
-<h2>⑥ GAME VISUAL STUDIO — генератор визуалок</h2>
-<p class="muted">Создавай безопасные макеты интерфейса, HUD, прицелов и декоративных эффектов. Это превью и файл настроек — они не внедряются в игру и не дают игровых преимуществ.</p>
-<div class="grid">
-  <div>
-    <label for="game">Игра</label>
-    <select id="game"><option value="Minecraft">Minecraft</option><option value="Standoff 2">Standoff 2</option><option value="Roblox">Roblox</option></select>
-    <label for="visualPreset">Стиль визуалки</label>
-    <select id="visualPreset"><option value="Neon HUD">Neon HUD</option><option value="Minimal">Minimal</option><option value="Cyber">Cyber</option><option value="Pixel">Pixel</option></select>
-    <label for="accent">Цвет акцента</label>
-    <select id="accent"><option value="#69c8ff">Голубой</option><option value="#a98bff">Фиолетовый</option><option value="#65d6a0">Зелёный</option><option value="#ffb86b">Оранжевый</option><option value="#ff6b91">Розовый</option></select>
-    <label><input type="checkbox" id="hudOn" checked style="width:auto;margin-right:8px">Показать HUD</label>
-    <label><input type="checkbox" id="crossOn" checked style="width:auto;margin-right:8px">Показать прицел</label>
-    <label><input type="checkbox" id="glowOn" checked style="width:auto;margin-right:8px">Неоновое свечение</label>
-    <button id="previewGame">Обновить превью</button>
-    <button id="exportVisual" class="secondary">Скачать настройки JSON</button>
-    <div class="status" id="visualStatus">Выбери игру и стиль, затем обнови превью.</div>
-  </div>
-  <div>
-    <div id="gamePreview" style="--accent:#69c8ff;position:relative;min-height:250px;overflow:hidden;border:1px solid #344767;border-radius:12px;background:linear-gradient(135deg,#101a2d,#263a52);padding:16px">
-      <div id="previewTitle" style="font-weight:800;letter-spacing:2px;color:var(--accent)">MINECRAFT · VISUAL PREVIEW</div>
-      <div id="previewHud" style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#eaf1ff"><span>HP ♥ ♥ ♥ ♥ ♥</span><span>FPS 120</span><span>XYZ 120 64 -30</span></div>
-      <div id="previewCross" style="position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-size:30px;color:var(--accent);text-shadow:0 0 12px var(--accent)">+</div>
-      <div id="previewGlow" style="position:absolute;inset:8px;border:1px solid var(--accent);border-radius:8px;pointer-events:none;box-shadow:0 0 18px var(--accent)"></div>
-      <div style="position:absolute;bottom:15px;left:16px;color:#b9c8df;font-size:11px">DEMO OVERLAY · НЕ ПОДКЛЮЧЕНО К ИГРЕ</div>
-    </div>
-    <p class="muted">Демонстрационный макет: HUD, прицел и подсветка отображаются только здесь.</p>
-  </div>
-</div>
-</section>
-
-<footer>WEBWIN SAFE BUILDER · Локальное демо · Никакой телеметрии и передачи аудио/видео</footer>
-
-
-
-</main>
-<script>
-const $=id=>document.getElementById(id);let screenStream=null,cameraStream=null,lastConfig=null;
-function setStatus(s){$('status').textContent=s}
-function stop(stream,video,button){if(stream)stream.getTracks().forEach(t=>t.stop());video.srcObject=null;button.disabled=true}
-$('build').onclick=()=>{lastConfig={name:$('appname').value.trim()||'My WebWin Demo',theme:$('theme').value,deviceLabel:$('device').value.trim()||'Моё устройство',createdAt:new Date().toISOString(),mode:'local-demo',privacy:{camera:'manual browser permission',screen:'manual browser permission',upload:false,remoteControl:false}};$('config').textContent=JSON.stringify(lastConfig,null,2);$('download').disabled=false};
-$('download').onclick=()=>{if(!lastConfig)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(lastConfig,null,2)],{type:'application/json'}));a.href=u;a.download='webwin-config.json';a.click();URL.revokeObjectURL(u)};
-function renderDevices(){let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{}$('devices').textContent=list.length?list.map((x,i)=>(i+1)+'. '+x.label+' — '+x.addedAt).join('\n'):'Список пуст.'}
-$('register').onclick=()=>{let list=[];try{list=JSON.parse(localStorage.getItem('webwin-safe-devices')||'[]')}catch{};list.push({label:$('device').value.trim()||'Моё устройство',addedAt:new Date().toLocaleString()});localStorage.setItem('webwin-safe-devices',JSON.stringify(list));
-$('previewGame').onclick=()=>{const game=$('game').value,accent=$('accent').value,preset=$('visualPreset').value;const preview=$('gamePreview');preview.style.setProperty('--accent',accent);$('previewTitle').textContent=game.toUpperCase()+' · '+preset.toUpperCase();$('previewHud').style.display=$('hudOn').checked?'flex':'none';$('previewCross').style.display=$('crossOn').checked?'block':'none';$('previewGlow').style.display=$('glowOn').checked?'block':'none';$('visualStatus').textContent='Превью обновлено: '+game+' / '+preset+'. Только локальный макет.'};
-$('exportVisual').onclick=()=>{const data={game:$('game').value,preset:$('visualPreset').value,accent:$('accent').value,visuals:{hud:$('hudOn').checked,crosshair:$('crossOn').checked,glow:$('glowOn').checked},type:'visual-preview-only',gameInjection:false,createdAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='webwin-'+$('game').value.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-visual.json';a.click();URL.revokeObjectURL(url);$('visualStatus').textContent='Файл настроек создан. Это не чит и не кряк.'};
-$('game').onchange=$('visualPreset').onchange=$('accent').onchange=$('hudOn').onchange=$('crossOn').onchange=$('glowOn').onchange=()=>$('previewGame').click();
-$('previewGame').click();
-
-renderDevices();setStatus('Эта вкладка добавлена в локальный демо-список.')};
-$('clear').onclick=()=>{localStorage.removeItem('webwin-safe-devices');renderDevices();setStatus('Локальный демо-список очищен.')};
-$('screenStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Демонстрация экрана не поддерживается этим браузером.');screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});$('screenVideo').srcObject=screenStream;$('screenStop').disabled=false;$('screenStart').disabled=true;setStatus('Экран показывается только в этой вкладке.');screenStream.getVideoTracks()[0].addEventListener('ended',()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')})}catch(e){setStatus('Не удалось начать показ: '+e.message)}};
-$('screenStop').onclick=()=>{stop(screenStream,$('screenVideo'),$('screenStop'));screenStream=null;$('screenStart').disabled=false;setStatus('Показ экрана остановлен.')};
-$('cameraStart').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Камера не поддерживается.');cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('cameraVideo').srcObject=cameraStream;$('cameraStop').disabled=false;$('cameraStart').disabled=true;setStatus('Камера включена локально. Видео не отправляется.')}catch(e){setStatus('Доступ к камере не получен: '+e.message)}};
-$('cameraStop').onclick=()=>{stop(cameraStream,$('cameraVideo'),$('cameraStop'));cameraStream=null;$('cameraStart').disabled=false;setStatus('Камера выключена.')};
-$('makeBat').onclick=()=>{const safe=($('batname').value.trim()||'WebWin-Launcher').replace(/[^a-zA-Z0-9_-]/g,'-').slice(0,32);const bat='@echo off\r\nchcp 65001 >nul\r\ntitle '+safe+'\r\necho Открывается WebWin Builder...\r\nstart "" "https://n89061259-gif.github.io/WebWin/builder.html"\r\n';const blob=new Blob([bat],{type:'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=safe+'.bat';a.click();URL.revokeObjectURL(url);$('batstatus').textContent='Файл '+safe+'.bat подготовлен. Он только открывает Builder в браузере.'};
-renderDevices();
-</script></body></html>
+</body></html>
