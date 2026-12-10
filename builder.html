@@ -34,9 +34,9 @@ footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
 </section>
 <section class="card">
 <h2>02 · Python Launcher (.py)</h2>
-<p class="muted">Скачивает файл .py. При запуске он откроет KRASH WEBWIN в браузере; процесс Python будет виден в Диспетчере задач, пока выполняется.</p>
+<p class="muted">Настоящий клиент для твоего Windows-ПК. Он запрашивает явное разрешение владельца и передаёт только изображение экрана на твой сервер. Без скрытого режима и удалённого управления.</p><div class="notice">Перед запуском установи зависимости: <code>py -m pip install -r agent/requirements.txt</code>. Затем запусти файл и введи URL сервера и AGENT_TOKEN.</div>
 <label for="pyName">Имя Python-файла</label><input id="pyName" maxlength="32" value="KRASH-WEBWIN">
-<button id="createPy">Скачать .py</button>
+<button id="createPy">Скачать Python-клиент</button>
 <div class="status" id="pyStatus">Файл ещё не создан.</div>
 </section>
 <section class="card">
@@ -81,9 +81,8 @@ footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
  });
  $("createPy").addEventListener("click",()=>{
   const name=($("pyName").value.trim()||"KRASH-WEBWIN").replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,32);
-  const py='import webbrowser\n\nURL = "https://n89061259-gif.github.io/WebWin/"\nprint("Opening KRASH WEBWIN in your browser...")\nwebbrowser.open(URL)\n';
-  downloadFile(name+".py",py,"text/x-python");
-  $("pyStatus").textContent="Готово: "+name+".py скачан. Запусти его командой python "+name+".py.";
+  window.open("https://github.com/n89061259-gif/WebWin/raw/refs/heads/main/agent/krash_webwin_agent.py","_blank","noopener");
+  $("pyStatus").textContent="Открылся Python-клиент. Сохрани файл как "+name+".py, затем установи зависимости и запусти его.";
  });
  $("savePack").addEventListener("click",()=>{
   if(!config){$("packStatus").textContent="Сначала создай конфигурацию в первом блоке.";return;}
