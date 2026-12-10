@@ -55,6 +55,16 @@ footer{text-align:center;color:#626977;font-size:11px;padding:22px}
    <div class="device"><div class="deviceicon">▣</div><div class="deviceinfo"><b>Нет подключённых ПК</b><small>Установи отдельный клиент и настрой защищённый сервер связи.</small></div><span class="status">OFFLINE</span></div>
    <div class="notice">Эта страница пока является веб-панелью. GitHub Pages не запускает Python-клиенты и не принимает WebSocket-соединения от компьютеров. Для реального удалённого просмотра нужен отдельный сервер и клиент с видимым подтверждением подключения.</div>
   </section>
+  <section class="card" id="remote">
+   <div class="cardhead"><h3>◉ Удалённый экран</h3><span class="tag warn" id="remoteStatus">НЕ ПОДКЛЮЧЕНО</span></div>
+   <label for="relayUrl" class="small muted">Адрес Render-сервера</label>
+   <input id="relayUrl" placeholder="https://krash-webwin-relay.onrender.com" autocomplete="url" style="width:100%;margin:6px 0 10px;padding:11px;background:#0e1016;border:1px solid #383d49;border-radius:8px;color:white">
+   <label for="viewerToken" class="small muted">VIEWER_TOKEN (секретный ключ)</label>
+   <input id="viewerToken" type="password" placeholder="Вставь VIEWER_TOKEN" autocomplete="off" style="width:100%;margin:6px 0 12px;padding:11px;background:#0e1016;border:1px solid #383d49;border-radius:8px;color:white">
+   <div class="actions"><button class="btn" id="connectRemote">Подключить</button><button class="btn secondary" id="disconnectRemote" disabled>Отключить</button></div>
+   <div class="preview" style="margin-top:13px;min-height:180px"><div class="placeholder" id="remotePlaceholder">◉<strong>Удалённый экран появится здесь</strong><span class="small">Сначала разверни сервер и запусти клиент на своём ПК.</span></div><img id="remoteFrame" alt="Удалённая трансляция экрана" style="display:none;max-width:100%;max-height:520px;object-fit:contain"></div>
+   <div class="muted small" id="remoteInfo" style="margin-top:9px">Только просмотр. Управление ПК отключено.</div>
+  </section>
   <section class="card" id="screen">
    <div class="cardhead"><h3>◫ Live Screen</h3><span class="tag">Локальный предпросмотр</span></div>
    <div class="preview"><div class="placeholder" id="placeholder">◫<strong>Экран пока не выбран</strong><span class="small">Можно проверить демонстрацию экрана этого компьютера. Видео останется в этой вкладке.</span></div><video id="screenVideo" autoplay playsinline muted></video></div>
@@ -76,6 +86,22 @@ document.getElementById('viewport').textContent=innerWidth+' × '+innerHeight+' 
 start.addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('Браузер не поддерживает демонстрацию экрана');stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});video.srcObject=stream;video.style.display='block';placeholder.style.display='none';start.disabled=true;stop.disabled=false;stream.getVideoTracks()[0].addEventListener('ended',endShare)}catch(e){alert('Не удалось начать демонстрацию: '+e.message)}});
 function endShare(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';placeholder.style.display='block';start.disabled=false;stop.disabled=true}
 stop.addEventListener('click',endShare);
+
+const remoteStatus=document.getElementById('remoteStatus'),remoteFrame=document.getElementById('remoteFrame'),remotePlaceholder=document.getElementById('remotePlaceholder'),remoteInfo=document.getElementById('remoteInfo');
+let remoteSocket=null;
+document.getElementById('connectRemote').addEventListener('click',()=>{
+ const base=document.getElementById('relayUrl').value.trim().replace(/\/$/,'');
+ const token=document.getElementById('viewerToken').value.trim();
+ if(!base||!token){alert('Введи адрес сервера и VIEWER_TOKEN.');return}
+ const wsUrl=base.replace(/^https:/,'wss:').replace(/^http:/,'ws:')+'/ws/view?token='+encodeURIComponent(token);
+ try{remoteSocket=new WebSocket(wsUrl)}catch(e){alert('Неверный адрес сервера.');return}
+ remoteStatus.textContent='ПОДКЛЮЧЕНИЕ…';document.getElementById('connectRemote').disabled=true;document.getElementById('disconnectRemote').disabled=false;
+ remoteSocket.onopen=()=>{remoteStatus.textContent='СЕРВЕР ПОДКЛЮЧЁН';remoteInfo.textContent='Ожидание устройства…';remoteSocket.send('hello')};
+ remoteSocket.onmessage=ev=>{try{const data=JSON.parse(ev.data);if(data.type==='devices'){remoteInfo.textContent=data.devices.length?'Устройство онлайн: '+data.devices.map(x=>x.name).join(', '):'Сервер доступен, устройство пока не подключено.'}else if(data.type==='frame'){remoteFrame.src='data:image/jpeg;base64,'+data.image;remoteFrame.style.display='block';remotePlaceholder.style.display='none';remoteInfo.textContent='Получен кадр экрана · '+new Date(data.time*1000).toLocaleTimeString()}}catch(e){}};
+ remoteSocket.onerror=()=>{remoteStatus.textContent='ОШИБКА СОЕДИНЕНИЯ';remoteInfo.textContent='Проверь URL, токен и статус сервера.'};
+ remoteSocket.onclose=()=>{remoteStatus.textContent='ОТКЛЮЧЕНО';document.getElementById('connectRemote').disabled=false;document.getElementById('disconnectRemote').disabled=true};
+});
+document.getElementById('disconnectRemote').addEventListener('click',()=>{if(remoteSocket)remoteSocket.close();remoteSocket=null;remoteFrame.removeAttribute('src');remoteFrame.style.display='none';remotePlaceholder.style.display='grid';});
 </script>
 </body>
 </html>
