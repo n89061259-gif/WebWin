@@ -34,7 +34,7 @@ footer{text-align:center;color:#6f7581;font-size:11px;padding:22px}
 </section>
 <section class="card">
 <h2>02 · Python Launcher (.py)</h2>
-<p class="muted">Настоящий клиент для твоего Windows-ПК. Он запрашивает явное разрешение владельца и передаёт только изображение экрана на твой сервер. Без скрытого режима и удалённого управления.</p><div class="notice">Перед запуском установи зависимости: <code>py -m pip install -r agent/requirements.txt</code>. Затем запусти файл и введи URL сервера и AGENT_TOKEN.</div>
+<p class="muted">Настоящий клиент для твоего Windows-ПК. Он запрашивает явное разрешение владельца и передаёт только изображение экрана на твой сервер. Без скрытого режима и удалённого управления.</p><div class="notice">Перед запуском установи зависимости: <code>py -m pip install websocket-client mss Pillow</code>. Затем запусти файл и введи URL сервера и AGENT_TOKEN.</div>
 <label for="pyName">Имя Python-файла</label><input id="pyName" maxlength="32" value="KRASH-WEBWIN">
 <button id="createPy">Скачать Python-клиент</button>
 <div class="status" id="pyStatus">Файл ещё не создан.</div>
